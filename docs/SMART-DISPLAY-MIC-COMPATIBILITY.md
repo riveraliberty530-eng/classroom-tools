@@ -22,13 +22,12 @@ Android 官方文档明确说明：WebChromeClient.onPermissionRequest 默认未
 这是内嵌浏览器的能力边界，不是所有 Android 大屏都不支持麦克风。
 部分新款大屏明确带有阵列麦克风，也不能由此推断该麦克风一定已映射到当前 Windows/Android 系统并允许网页使用。
 
-## 当前项目的代码发现（供 Claude 修复/验证）
+## 当前代码里和麦克风有关的行为
 
 - `assets/js/mic.js` 会检查 `window.isSecureContext` 和 `navigator.mediaDevices.getUserMedia`，分别返回 insecure / unsupported。
-- 调用 getUserMedia 后创建 AudioContext，但没有检查或恢复 `ctx.state`，随后立即标记 `running = true`；建议处理 suspended 状态，并验证真实输入后再显示成功。
-- 捕获到设备错误时已区分 denied / nomic / busy，但通用异常只显示 error；需要提供不含录音内容的诊断信息。
-- `assets/js/i18n.js` 的 insecure 提示只有“用 start.bat 或换浏览器”，遗漏“联网地址必须使用 HTTPS”。换浏览器不能消除普通 HTTP 的安全限制。
-- 本轮没有修改功能代码或在线部署。根因确认后，功能修复仍按 Claude 开发、Codex 部署的分工处理。
+- 调用 getUserMedia 后创建 AudioContext。若浏览器把音频上下文停在 suspended，页面可能显示已开启但音量不变，需要在用户点击后恢复。
+- 设备错误已区分 denied / nomic / busy。提示里不要包含录音内容。
+- 联网地址必须使用 HTTPS。`start.bat` 在本机打开时属于 localhost，可以申请麦克风。换浏览器不能消除普通 HTTP 的安全限制。
 
 ## 老师现场的最短排查流程
 
@@ -38,11 +37,9 @@ Android 官方文档明确说明：WebChromeClient.onPermissionRequest 默认未
 4. 如果设备有 Windows 电脑模块，可切换到 Windows 的受支持 Edge/Chrome 测试；没有电脑模块时不要要求切换。
 5. 对比同网址在老师笔记本上的结果；必要时用笔记本运行并投屏，声音采集来自笔记本或其接入麦克风。
 
-## 部署地址边界
+## 地址边界
 
-`http://localhost:18880/` 是 Codex 本机 SSH 隧道预览，不是可直接发给学校的公网网址。
-旧 CloudBase 默认域名在原部署记录中有访问提示/下载响应的限制；不能默认认为老师访问的是该地址。
-老师已经能打开页面，当前调查优先处理麦克风路径；仍需核对实际网址，不能由此假定 HTTPS 正确。
+发给学校的地址必须是有效 HTTPS，或让老师在自己的电脑上用 `start.bat` 打开。只在维护者电脑上转发的预览地址不能当作学校网址。老师已经能打开页面时，先核对完整网址和浏览器，再查麦克风。
 
 ## 官方资料
 

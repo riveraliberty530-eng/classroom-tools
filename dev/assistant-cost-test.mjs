@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { assistantCostMilli as cost, assistantHoldMilli as hold } from '../server/assistant-cost.mjs';
+const basic={input:420,output:2240,cacheWrite:35,cacheRead:56};
+const pro={input:560,output:2800,cacheWrite:700,cacheRead:56};
+const usage={prompt_tokens_details:{cached_tokens:200000,cache_creation_tokens:100000}};
+assert.equal(cost(basic,1000000,100000,usage),533);
+assert.equal(cost(pro,1000000,100000,usage),754);
+assert.equal(cost(basic,1000000,100000),644);
+assert.equal(cost(basic,1000000,0,{prompt_tokens_details:{cached_tokens:1000000}}),56);
+assert.equal(cost(pro,1000000,0,{prompt_tokens_details:{cache_creation_tokens:1000000}}),700);
+assert.equal(hold(pro,1000000,100000),980);
+assert.equal(cost(basic,100,1),1);
+assert.equal(cost(basic,1000000,0,{prompt_tokens_details:{cached_tokens:2000000,cache_creation_tokens:2000000}}),56);
+assert.equal(cost(basic,1000000,0,{prompt_tokens_details:{cached_tokens:-1,cache_creation_tokens:'100'}}),420);
+console.log('assistant-cost-test: 9 checks passed');

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dice</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="dice" data-root=".." data-title="tool.dice.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage" id="stage">
+      <div class="stage-center">
+        <div class="dice-row" id="dice"></div>
+        <div class="dice-total" id="total"></div>
+        <div class="stage-controls">
+          <button type="button" class="btn btn-primary btn-xl" id="rollBtn" data-i18n="dice.roll"></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h3 data-i18n="dice.setup"></h3>
+      <label class="field-label" for="count"><span data-i18n="dice.count"></span><span class="val" id="countVal"></span></label>
+      <input type="range" id="count" min="1" max="6" step="1">
+      <div class="field-label" data-i18n="dice.type"></div>
+      <div class="seg seg-block seg-wrap" id="typeSeg">
+        <button type="button" data-v="6">d6</button>
+        <button type="button" data-v="8">d8</button>
+        <button type="button" data-v="10">d10</button>
+        <button type="button" data-v="12">d12</button>
+        <button type="button" data-v="20">d20</button>
+      </div>
+      <div class="field-label" data-i18n="dice.color"></div>
+      <div class="seg seg-block seg-wrap" id="colorSeg">
+        <button type="button" data-v="classic" data-i18n="dice.color.classic"></button>
+        <button type="button" data-v="candy" data-i18n="dice.color.candy"></button>
+        <button type="button" data-v="mono" data-i18n="dice.color.mono"></button>
+      </div>
+      <div id="bgPicker"></div>
+      <h3 data-i18n="dice.history"></h3>
+      <div class="history" id="history"></div>
+
+      <div class="keys">
+        <div><span class="kbd">Space</span> <span data-i18n="keys.roll"></span></div>
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tools/dice.js"></script>
+</body>
+</html>

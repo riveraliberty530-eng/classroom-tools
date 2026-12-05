@@ -1,0 +1,67 @@
+/* My account (/account). All selectors live under .acct-page; colours come from main.css tokens. */
+.acct-page { max-width: 1040px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-16); }
+.acct-page.is-member { max-width: 760px; }
+.acct-page .notice { margin-bottom: var(--space-4); }
+.acct-page .notice a { font-weight: 700; }
+.acct-h1 { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-3xl); font-weight: 800; }
+.acct-lead { margin: 0 0 var(--space-5); color: var(--muted); }
+.acct-lead.hidden + * { margin-top: 0; }
+
+/* logged out: form + "why register" */
+.acct-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.acct-form { max-width: 440px; width: 100%; }
+.acct-why-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.acct-why-list li { display: flex; gap: var(--space-3); }
+@media (min-width: 960px) {
+  .acct-grid { grid-template-columns: minmax(0, 1fr) 440px; }
+  .acct-why { grid-column: 1; grid-row: 1; }
+  .acct-form { grid-column: 2; grid-row: 1; }
+}
+.acct-tabs { margin-bottom: var(--space-3); }
+.acct-row { display: flex; gap: var(--space-2); align-items: stretch; }
+.acct-row .input { flex: 1; min-width: 0; }
+.acct-row .btn { flex: none; white-space: nowrap; }
+.acct-cc { flex: 0 0 auto !important; width: auto; }
+.acct-submit { margin-top: var(--space-4); }
+.acct-agree { align-items: flex-start; margin-top: var(--space-3); }
+.acct-agree input { margin-top: 10px; }
+.acct-reset-title { margin: var(--space-3) 0 0; font-size: var(--text-xl); }
+#guestMsg { margin-top: var(--space-3); }
+#guestMsg.notice { margin-bottom: 0; }
+.field-label a { font-weight: 600; }
+
+/* logged in */
+.acct-nav {
+  position: sticky; top: var(--topbar-h); z-index: var(--z-sticky);
+  display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none;
+  margin: 0 calc(var(--space-4) * -1) var(--space-4); padding: var(--space-2) var(--space-4);
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.acct-nav::-webkit-scrollbar { display: none; }
+.acct-nav .btn { flex: none; min-height: 44px; border-radius: var(--radius-pill); }
+.acct-section { scroll-margin-top: calc(var(--topbar-h) + 72px); }
+.acct-over { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5); align-items: start; }
+@media (max-width: 520px) { .acct-over { grid-template-columns: minmax(0, 1fr); } }
+.acct-plan-line { margin: 0 0 var(--space-2); display: flex; align-items: center; gap: var(--space-2); }
+.acct-plan { font-size: var(--text-lg); font-weight: 700; }
+.acct-dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); margin: 0; }
+.acct-dl dt { color: var(--muted); }
+.acct-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.acct-credit-card { padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); background: var(--surface-2); text-align: center; }
+.acct-bignum { font-size: var(--text-3xl); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.acct-quick { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.acct-includes-title { margin: var(--space-3) 0 var(--space-1); font-weight: 600; }
+.acct-includes { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-1); }
+.acct-includes li { display: flex; gap: var(--space-2); }
+.acct-includes li::before { content: '\2713'; color: var(--good-ink); font-weight: 800; }
+.acct-table-wrap { overflow-x: auto; margin-top: var(--space-3); }
+.acct-ledger { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.acct-ledger th, .acct-ledger td { text-align: left; padding: var(--space-2) var(--space-2); border-bottom: 1px solid var(--line); }
+.acct-ledger td.num { font-variant-numeric: tabular-nums; }
+.acct-ledger td.neg { color: var(--bad-ink); }
+.acct-ledger td.pos { color: var(--good-ink); }
+.acct-delete { margin-top: var(--space-5); }
+.acct-delete summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--bad-ink); font-weight: 600; }
+.acct-delete .btn { margin-top: var(--space-3); }
+#deleteMsg { margin-top: var(--space-3); }
+.acct-foot { margin-top: var(--space-8); color: var(--muted); font-size: var(--text-sm); }

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiet Challenge</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="quiet-challenge" data-root=".." data-title="tool.quiet-challenge.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage" id="stage">
+      <div class="loud-banner" data-i18n="noise.tooLoud"></div>
+      <div class="stage-center">
+        <div id="display" class="qc-display"></div>
+        <div class="qc-status" id="status" aria-live="polite"></div>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+        <div class="meter-h" aria-hidden="true"><div class="fill" id="meterFill"></div><div class="mark" id="meterMark"></div></div>
+        <div class="stage-controls">
+          <button type="button" class="btn btn-primary btn-xl" id="startBtn"></button>
+          <button type="button" class="btn btn-lg" id="resetBtn" data-i18n="timer.reset"></button>
+        </div>
+      </div>
+      <div class="hud"><span id="hudAlerts"></span><span id="hudDb"></span></div>
+    </section>
+
+    <aside class="panel">
+      <h3 data-i18n="common.display"></h3>
+      <div class="field-label" data-i18n="qc.style"></div>
+      <div class="seg seg-block" id="styleSeg">
+        <button type="button" data-v="rocket" data-i18n="qc.style.rocket"></button>
+        <button type="button" data-v="flower" data-i18n="qc.style.flower"></button>
+        <button type="button" data-v="ring" data-i18n="qc.style.ring"></button>
+      </div>
+      <div id="bgPicker"></div>
+
+      <h3 data-i18n="qc.goal"></h3>
+      <div class="presets" id="presets"></div>
+      <div class="time-inputs" style="margin-top:8px">
+        <input class="input" type="number" id="mins" min="1" max="60" data-i18n-attr="aria-label:timer.minutes">
+        <span data-i18n="timer.minShort"></span>
+        <button type="button" class="btn btn-sm" id="setBtn" data-i18n="timer.set"></button>
+      </div>
+
+      <h3 data-i18n="noise.alert"></h3>
+      <label class="field-label" for="thr"><span data-i18n="quiet.allowed"></span><span class="val" id="thrVal"></span></label>
+      <input type="range" id="thr" min="5" max="95" step="1">
+      <div class="hint" data-i18n="quiet.allowedHint"></div>
+      <div class="row-btns"><button type="button" class="btn btn-sm" id="remeasure" data-i18n="quiet.remeasure"></button></div>
+      <div class="field-label" data-i18n="qc.onNoise"></div>
+      <div class="seg seg-block seg-wrap" id="penaltySeg">
+        <button type="button" data-v="pause" data-i18n="qc.pen.pause"></button>
+        <button type="button" data-v="minus" data-i18n="qc.pen.minus"></button>
+        <button type="button" data-v="reset" data-i18n="qc.pen.reset"></button>
+      </div>
+      <div class="field-label" data-i18n="noise.alertSound"></div>
+      <div class="seg seg-block" id="soundSeg">
+        <button type="button" data-v="off" data-i18n="noise.sound.off"></button>
+        <button type="button" data-v="beep" data-i18n="noise.sound.beep"></button>
+        <button type="button" data-v="shh" data-i18n="noise.sound.shh"></button>
+      </div>
+
+      <h3 data-i18n="common.mic"></h3>
+      <label class="field-label" for="sens"><span data-i18n="mic.sensitivity"></span><span class="val" id="sensVal"></span></label>
+      <input type="range" id="sens" min="1" max="10" step="0.5">
+      <div class="hint" data-i18n="quiet.sensHint"></div>
+
+      <div class="keys">
+        <div><span class="kbd">Space</span> <span data-i18n="keys.startPause"></span></div>
+        <div><span class="kbd">R</span> <span data-i18n="keys.reset"></span></div>
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/mic.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/semester.js"></script>
+  <script src="../assets/js/tools/quiet-challenge.js"></script>
+</body>
+</html>

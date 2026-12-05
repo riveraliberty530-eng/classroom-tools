@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noise Balls</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="noise-balls" data-root=".." data-title="tool.noise-balls.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage" id="stage">
+      <canvas class="fill" id="canvas"></canvas>
+      <div class="cheer" id="cheer" aria-live="polite"></div>
+      <div class="meter-v reading" id="meter" data-i18n-attr="title:balls.targetHint">
+        <div class="fill" id="meterFill"></div>
+        <div class="gate" id="meterGate"></div>
+        <div class="mark draggable" id="meterMark"></div>
+      </div>
+      <div class="hud"><span id="hudGoal"></span><span id="hudDb"></span></div>
+    </section>
+
+    <aside class="panel">
+      <h3 data-i18n="common.display"></h3>
+      <div class="field-label" data-i18n="balls.style"></div>
+      <div class="style-grid" id="styleSeg">
+        <button type="button" data-v="balls"><span class="sg-ico">🔴</span><span data-i18n="balls.style.balls"></span></button>
+        <button type="button" data-v="faces"><span class="sg-ico">😊</span><span data-i18n="balls.style.faces"></span></button>
+        <button type="button" data-v="bubbles"><span class="sg-ico">⚪</span><span data-i18n="balls.style.bubbles"></span></button>
+        <button type="button" data-v="fruits"><span class="sg-ico">🍉</span><span data-i18n="balls.style.fruits"></span></button>
+        <button type="button" data-v="monsters"><span class="sg-ico">👾</span><span data-i18n="balls.style.monsters"></span></button>
+        <button type="button" data-v="stars"><span class="sg-ico">⭐</span><span data-i18n="balls.style.stars"></span></button>
+      </div>
+      <div id="bgPicker"></div>
+      <label class="field-label" for="count"><span data-i18n="balls.count"></span><span class="val" id="countVal"></span></label>
+      <input type="range" id="count" min="8" max="80" step="1">
+
+      <h3 data-i18n="common.mic"></h3>
+      <label class="field-label" for="sens"><span data-i18n="mic.sensitivity"></span><span class="val" id="sensVal"></span></label>
+      <input type="range" id="sens" min="1" max="10" step="0.5">
+      <div class="hint" data-i18n="balls.sensHint"></div>
+      <label class="field-label" for="gate"><span data-i18n="balls.gate"></span><span class="val" id="gateVal"></span></label>
+      <input type="range" id="gate" min="0" max="60" step="1">
+      <div class="hint" data-i18n="balls.gateHint"></div>
+      <div class="row-btns"><button type="button" class="btn btn-sm" id="measure" data-i18n="balls.measure"></button></div>
+
+      <h3 data-i18n="balls.reading"></h3>
+      <label class="field-label" for="thr"><span data-i18n="balls.target"></span><span class="val" id="thrVal"></span></label>
+      <input type="range" id="thr" min="5" max="95" step="1">
+      <div class="hint" data-i18n="balls.targetHint"></div>
+      <label class="check"><input type="checkbox" id="lowPrompt"> <span data-i18n="balls.lowPrompt"></span></label>
+      <label class="field-label" for="lowDelay"><span data-i18n="balls.lowDelay"></span><span class="val" id="lowDelayVal"></span></label>
+      <input type="range" id="lowDelay" min="1" max="10" step="1">
+      <label class="check"><input type="checkbox" id="cheerOn"> <span data-i18n="balls.cheer"></span></label>
+      <div class="field-label" data-i18n="balls.sound"></div>
+      <div class="seg seg-block" id="soundSeg">
+        <button type="button" data-v="off" data-i18n="noise.sound.off"></button>
+        <button type="button" data-v="on" data-i18n="balls.sound.on"></button>
+      </div>
+      <div class="row-btns"><button type="button" class="btn btn-sm" id="resetGoal" data-i18n="balls.resetTime"></button></div>
+
+      <div class="keys">
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/mic.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tools/noise-balls.js"></script>
+</body>
+</html>

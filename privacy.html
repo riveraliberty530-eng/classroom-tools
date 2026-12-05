@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私说明 · Privacy · ClassKit</title>
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .draft-banner { border: 2px dashed var(--warn); background: var(--surface); padding: 12px 16px; border-radius: var(--radius); margin: 16px 0; font-size: 14px; }
+    .prose table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+    .prose th, .prose td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+    .prose th { background: var(--surface-2); }
+    .ph { background: color-mix(in srgb, var(--warn) 22%, transparent); padding: 0 4px; border-radius: 4px; }
+    .prose .lang-en { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 8px; }
+  </style>
+</head>
+<body data-page="privacy" data-root="." data-title="privacy.title">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="home-wrap prose">
+    <div class="draft-banner"><b>草稿 · DRAFT</b>：运营者姓名尚未补齐，当前版本尚未正式发布。 Operator identity is required before publication.</div>
+
+    <h1>隐私说明 <span class="muted" style="font-weight:500">· Privacy</span></h1>
+    <p class="muted">最后更新：2026-10-12</p>
+
+    <h2>中文版</h2>
+
+    <p>ClassKit 是一套给老师在课堂上使用的小工具。我们尽量少收集数据。下面说明我们收集什么、为什么收集、保存多久，以及你可以怎么做。</p>
+
+    <h2>1. 我们收集什么</h2>
+    <table>
+      <thead><tr><th>数据</th><th>什么时候收集</th><th>存在哪里</th><th>保存多久</th></tr></thead>
+      <tbody>
+        <tr><td><b>匿名使用统计</b>：页面访问、工具使用次数、是否完成、使用时长、麦克风是否可用等事件；一个随机的访客编号（存在你的浏览器里）和每次打开网页的随机会话编号；语言、网站版本；网页出错时的错误提示文字（不含个人信息）</td><td>统计接口配置后收集；当前尚未启用。启用后默认开启；你可以用本页下方的开关随时关闭。浏览器开启"请勿追踪"(Do Not Track) 时不收集</td><td>我们的服务器数据库</td><td>约 13 个月后自动删除</td></tr>
+        <tr><td><b>反馈内容</b>：你写的意见、你可选填写的邮箱，以及（默认勾选，你可以取消）所在页面、浏览器类型、屏幕大小、网站版本、语言和深浅色主题，用于排查问题</td><td>在线反馈接口启用且你提交时；目前未启用</td><td>我们的服务器数据库</td><td>已处理且提交满 400 天的记录定期删除；你可申请提前删除</td></tr>
+        <tr><td><b>账号信息</b>：邮箱、手机号（选填，不验证）、密码的不可逆哈希、注册时间、最后登录时间、会员状态，以及你同意的<a href="terms.html">服务条款</a>和隐私说明的版本与同意时间</td><td>你注册账号时</td><td>我们的服务器数据库</td><td>见第 5 节</td></tr>
+        <tr><td><b>登录和验证信息</b>：登录凭证（只保存它的加密哈希）、邮箱验证码（只保存加密哈希）</td><td>登录和找回密码时</td><td>我们的服务器数据库</td><td>登录凭证 30 天后失效；验证码 10 分钟后失效，验证码记录（含邮箱）2 天后删除</td></tr>
+        <tr><td><b>课堂助手的对话</b>：你发给课堂助手的文字、回答，以及它做的练习纸、问答游戏、评分标准（生成的图片不保存）；"我的班级"设定（年级、科目等）</td><td>你使用课堂助手时</td><td>免费账号：<b>只保存在你自己的浏览器里</b>，我们的服务器不保存。Pro 会员：保存在我们的服务器数据库里，换电脑也能看到。本次输入、回答所需的近期对话和班级设定会发送给第三方 AI 网关；生成图片的提示词可能作为云端对话内容保存</td><td>Pro：直到你删除这个对话或注销账号；第三方服务按其政策处理，见第 4 节</td></tr>
+        <tr><td><b>生图提示词</b>：你在生图工作台输入的文字，以及你上传的参考图片（如果使用图生图）</td><td>你使用生图工作台时</td><td>不保存在我们的硬盘上；会发送给第三方生图服务</td><td>由第三方服务按其政策处理，见第 4 节</td></tr>
+        <tr><td><b>邀请关系</b>：你的邀请码；如果你是通过邀请链接注册的，记录是谁邀请了你（邀请人只能看到人数和获得的点数，看不到你的信息）。防刷检查用到的网络地址只在服务器内存里保存 24 小时，不写入数据库</td><td>你注册账号时</td><td>我们的服务器数据库</td><td>和账号一起保存；你或邀请人注销时删除这条关系</td></tr>
+        <tr><td><b>付款记录</b>：付款金额、时间、订单号、购买的点数或会员天数，以及给邀请人的返利</td><td>你付款时（目前由我们人工记录）</td><td>我们的服务器数据库</td><td>作为财务记录长期保存；注销账号后保留，但不再和你的账号关联</td></tr>
+        <tr><td><b>点数余额和点数记录</b>：你的点数余额，以及每次增加、消耗、退回的数量和时间（不含提示词和图片）</td><td>点数变动时（例如生成图片）</td><td>我们的服务器数据库</td><td>和账号一起保存；注销账号或账号被自动删除时一起删除</td></tr>
+        <tr><td><b>班级积分云同步</b>（仅 Pro 会员，默认关闭，需要你主动开启）：班级名单（<b>包括学生名字</b>）、积分、加减分记录、小组、奖励和设置</td><td>你开启云同步后，每次修改班级积分时</td><td>我们的服务器数据库，通过你的账号访问；必要的运维和恢复仅限授权人员</td><td>你点"关闭并删除云端副本"、注销账号或账号被自动删除时删除。Pro 到期后不再同步，但你仍可以取回或删除这份数据</td></tr>
+        <tr><td><b>临时的请求记录</b>：用于限制次数和防止滥用的访问地址</td><td>你访问网站和使用账号时</td><td>服务器内存</td><td>服务器重启后清空，不写入数据库</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 我们不收集什么</h2>
+    <ul>
+      <li><b>默认不收集学生的姓名、名单、照片或个人资料。</b>学生名单（点名、分组）和班级积分记录默认只保存在你自己的浏览器里，我们的服务器收不到。你输入 AI 或反馈的内容也可能包含个人信息，请勿提交。另一个情况是 Pro 会员主动开启班级积分的"云同步"，见第 1 节表格。</li>
+      <li><b>不录音。</b>安静工具使用麦克风时，声音只在你的设备上实时分析，不录音，也不上传。</li>
+      <li><b>统计数据不包含完整的 IP 地址。</b></li>
+      <li><b>不出售数据，不用于广告。</b></li>
+    </ul>
+
+    <h2>3. 学期花园的数据</h2>
+    <p>学期花园的植物记录只保存在你自己的浏览器里（localStorage），我们的服务器无法读取。你换电脑、换浏览器或清除浏览数据时，这些记录会消失。页面提供"下载备份"功能，请定期备份。</p>
+
+    <h2>4. 第三方服务</h2>
+    <table><thead><tr><th>服务</th><th>处理内容与用途</th></tr></thead><tbody>
+<tr><td>阿里云：服务器托管</td><td>网站和运行数据库，位于中国内地；用于提供网站、账号和云同步。</td></tr>
+<tr><td>腾讯云：域名注册</td><td>管理课堂工具.中国的域名注册信息；域名注册本身不向腾讯云发送你的对话或班级数据。</td></tr>
+<tr><td>课堂助手和生图接口</td><td>运营者在服务器上配置的接口会收到本次输入、必要的近期对话、班级设定、提示词和参考图片，用来生成回答或图片。密钥只保存在服务器上，不会发给浏览器，也不在本仓库中。具体服务商以运营者自己的配置为准。</td></tr>
+<tr><td>网易 163 邮箱：验证码和客服邮件</td><td>发件地址为 classroomtools@163.com，通过加密 SMTP 将收件邮箱和验证码邮件内容交给网易用于注册及找回密码。你发送的咨询或隐私申请邮件也由网易处理和保存；其处理遵循网易邮箱的适用政策。</td></tr>
+<tr><td>短信及在线支付</td><td>目前未启用。启用前公布相应服务商、处理用途和数据说明。</td></tr>
+</tbody></table>
+<p>我们不出售你的数据。WDGPT 网关的实际运营主体、后续接收方、处理地区、留存期限及训练用途尚未核实；我们不能承诺第三方不留存或不用于训练。请仅提交不含个人信息的教学内容。若需向第三方或境外提供个人信息，应先核实接收方及适用要求，并履行必要的告知、同意等义务；勾选本政策不替代依法需要的单独同意。</p>
+
+    <h2>5. 账号和删除</h2>
+    <p><b>注销账号。</b>你可以随时在"我的账号"页面注销账号。注销时需要输入密码并确认。注销会删除运行数据库中的账号、登录凭证、验证码、点数余额和记录、课堂助手云端对话及班级积分副本。购买记录解除账号关联，但可能仍含交易编号，并不保证完全匿名。注销无法撤销，会员和剩余点数会失效；有退款或争议请先联系运营者，依法享有的权利不因注销而被排除。历史备份可能留存删除前数据，仅用于灾难恢复，恢复时应重新执行已确认的删除请求。第三方持有的数据需另行申请删除。</p>
+    <p><b>长期不活跃的账号会自动删除：</b></p>
+    <ul>
+      <li>免费账号：<b>连续 12 个月没有登录</b>，账号会被自动删除。</li>
+      <li>有真实点数余额的账号：只要还有购买、返利或运营者发放的点数，账号不会因为不活跃而被自动删除。注册赠送和邀请获得的点数属于赠送点数，不算真实余额（使用时先扣赠送点数）。</li>
+      <li>Pro 会员：会员有效期内，账号不会因为不活跃而删除。会员到期后，从最后登录日与到期日中较晚的一日起算，<b>连续 12 个月没有登录</b>，账号会被自动删除。</li>
+
+    </ul>
+    <p><b>学期花园的数据不会因为注销账号而删除</b>，因为它保存在你的浏览器里，需要你自己清除。</p>
+
+    <h2>6. 你的选择</h2>
+    <ul>
+      <li><b>关闭匿名统计</b>：使用下方的开关。</li>
+      <li><b>注销账号</b>：在"我的账号"页面注销。</li>
+      <li><b>删除反馈</b>：如果你提交过反馈并想删除，请通过 第 11 节的联系方式 告诉我们。</li>
+      <li><b>清除本机数据</b>：清除浏览器中本网站的数据，就会删除学期花园、名单、班级积分等保存在本机的内容。</li>
+    </ul>
+
+    <p>你可以通过第 11 节的联系方式申请查阅、复制、更正或删除个人信息，撤回基于同意的授权，或询问处理规则。我们会核验请求者身份，仅要求必要信息；依法不能满足请求时说明理由。撤回授权可能影响依赖该处理的功能，但不影响其他功能和撤回前处理的效力。</p>
+    <h2>7. 安全</h2>
+    <ul>
+      <li>密码只保存不可逆哈希，不保存明文。</li>
+      <li>正式公开网站采用 HTTPS；当前私有测试通过加密 SSH 通道访问。</li>
+      <li>登录和找回密码有次数限制，防止别人乱试密码。</li>
+      <li>我们只开放必要的服务器端口。</li>
+    </ul>
+
+    <h2>8. 儿童</h2>
+    <p>ClassKit 面向成年教师，账号仅供成年人注册。请不要让学生注册，或向 AI 工具和反馈提交学生个人信息。班级积分云同步建议使用不关联真实身份的代号；使用真实信息前须确认学校授权及合法处理依据。涉及不满十四周岁未成年人的个人信息，须依法取得父母或其他监护人同意并落实专门保护要求；无法满足时仅使用本地模式。</p>
+
+    <h2>9. 数据存放的地点</h2>
+    <p>网站运行数据库位于阿里云中国内地服务器，浏览器本地数据留在你的设备上。AI 输入会发送至第三方网关，网站服务器所在地不代表全部 AI 处理均在境内。我们依据适用的中华人民共和国法律处理个人信息，其他依法适用的强制性保护规定亦应遵守。</p>
+
+    <h2>10. 本政策的变更</h2>
+    <p>如果我们改变数据收集方式，会在本页面更新，并更新顶部的日期。处理事项变化会告知你；依法需要重新或单独取得同意的，在相关处理前完成。</p>
+
+    <h2>11. 联系我们</h2>
+    <p>运营者：<span class="ph">【实际运营者姓名】</span>；联系邮箱：<a href="mailto:classroomtools@163.com">classroomtools@163.com</a>。用于服务咨询、投诉、个人信息查阅、更正和删除申请。</p>
+
+    <h2>匿名统计开关 · Anonymous statistics</h2>
+    <div class="optout" id="optout"></div>
+
+    <div class="lang-en">
+    <h2>English version</h2>
+
+    <p>ClassKit is a set of small tools for teachers to use in class. We try to collect as little data as possible. This page explains what we collect, why, how long we keep it, and what you can do.</p>
+
+    <h2>1. What we collect</h2>
+    <table>
+      <thead><tr><th>Data</th><th>When</th><th>Where stored</th><th>How long</th></tr></thead>
+      <tbody>
+        <tr><td><b>Anonymous usage statistics</b>: page views, tool use, completion, time in use, whether the microphone worked; a random visitor ID kept in your browser and a random ID per visit; language and site version; the text of website error messages (no personal information)</td><td>When the statistics endpoint is configured; currently disabled. Once enabled, on by default; you can turn it off at any time with the switch on this page. Not collected when your browser sends "Do Not Track"</td><td>Our server database</td><td>About 13 months, then deleted automatically</td></tr>
+        <tr><td><b>Feedback</b>: the message you write, an optional email address, and (ticked by default, you can untick it) the page, browser type, screen size, site version, language and light/dark theme, to help us fix problems</td><td>When online feedback is enabled and you submit it; currently disabled</td><td>Our server database</td><td>Handled feedback submitted more than 400 days ago is removed during cleanup; you may request earlier deletion</td></tr>
+        <tr><td><b>Account data</b>: email, phone number (optional, not verified), password (stored only as a hash), registration time, last login time, membership status, and which version of the <a href="terms.html">Terms of Service</a> and this policy you agreed to, and when</td><td>When you create an account</td><td>Our server database</td><td>See section 5</td></tr>
+        <tr><td><b>Login and verification data</b>: login token (only its hash is stored), email codes (only hashes are stored)</td><td>When you log in or reset your password</td><td>Our server database</td><td>Login tokens expire after 30 days; codes after 10 minutes, and code records (with the email address) are deleted after 2 days</td></tr>
+        <tr><td><b>Classroom Assistant chats</b>: what you send to the assistant, its answers, and the worksheets, quiz games and rubrics it makes (generated images are not kept); your "My class" settings (grade, subject, ...)</td><td>When you use the Classroom Assistant</td><td>Free accounts: <b>only in your own browser</b>; our server does not keep them. Pro members: in our server database, so you can see them on other computers. The current input, recent conversation and class settings needed for a response are sent to a third-party AI gateway; image prompts may be retained in cloud chat history</td><td>Pro: until you delete the chat or your account; the third-party service handles it under its own policy (section 4)</td></tr>
+        <tr><td><b>Image prompts</b>: the text you type in the image workbench, and any reference image you upload</td><td>When you use the image workbench</td><td>Not kept on our disk; sent to a third-party image service</td><td>Handled by the third-party service under its own policy</td></tr>
+        <tr><td><b>Invite link</b>: your invite code, and if you joined with an invite link, who invited you (inviters only see how many friends joined and the credits earned, never your details). The network address used for the anti-abuse check is kept in server memory for 24 hours only, never in the database</td><td>When you create an account</td><td>Our server database</td><td>Kept with your account; removed when you or your inviter delete the account</td></tr>
+        <tr><td><b>Payment records</b>: amount, time, order reference, the credits or membership days bought, and the rebate given to your inviter</td><td>When you pay (entered by us by hand for now)</td><td>Our server database</td><td>Kept long-term as financial records; after you delete your account they are kept but no longer linked to it</td></tr>
+        <tr><td><b>Credit balance and credit history</b>: your balance, and the amount and time of each top-up, use and refund (no prompts or images)</td><td>When your credits change (e.g. when you generate an image)</td><td>Our server database</td><td>Kept with your account; deleted when the account is deleted</td></tr>
+        <tr><td><b>Class Points cloud sync</b> (Pro only, off by default, you must turn it on): class lists (<b>including students' names</b>), points, point history, groups, rewards and settings</td><td>After you turn on cloud sync, whenever Class Points changes</td><td>Our server database; accessible through your account; necessary maintenance and recovery is limited to authorized personnel</td><td>Deleted when you click "Turn off and delete the cloud copy", delete your account, or the account is deleted automatically. After Pro ends it no longer syncs, but you can still get it back or delete it</td></tr>
+        <tr><td><b>Short-term request records</b>: addresses used to limit attempts and prevent abuse</td><td>When you use the site and accounts</td><td>Server memory only</td><td>Cleared when the server restarts</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. What we do not collect</h2>
+    <ul>
+      <li><b>By default we do not collect students' names, class lists, photos, or personal information.</b> Class lists (for Name Picker and Group Maker) and Class Points records are stored only in your browser by default. Our servers cannot read them. Your AI inputs or feedback may also contain personal information; do not submit it. Another case is Class Points cloud sync, which a Pro member must turn on (see the table in section 1).</li>
+      <li><b>We do not record audio.</b> Quiet tools use the microphone only to measure sound level live on your device.</li>
+      <li><b>Statistics do not include full IP addresses.</b></li>
+      <li><b>We do not sell data or use it for advertising.</b></li>
+    </ul>
+
+    <h2>3. Semester Garden data</h2>
+    <p>Semester Garden records are stored only in your browser (localStorage). Our servers cannot read them. If you change computers or browsers, or clear your browser data, these records will be lost. Please use "Export" regularly to keep a backup.</p>
+
+    <h2>4. Third-party services</h2>
+    <table><thead><tr><th>Service</th><th>Data and purpose</th></tr></thead><tbody>
+<tr><td>Alibaba Cloud: hosting</td><td>Hosts the site and live database in mainland China for accounts and cloud sync.</td></tr>
+<tr><td>Tencent Cloud: domain registration</td><td>Manages registration of 课堂工具.中国; domain registration does not itself send your chats or class data to Tencent Cloud.</td></tr>
+<tr><td>Classroom assistant and image API</td><td>The provider configured on the server receives the current input, the recent conversation needed to reply, class settings, prompts and reference images. API keys stay on the server, are not sent to the browser, and are not in this repository. The operator chooses the provider.</td></tr>
+<tr><td>NetEase 163 Mail: verification and support emails</td><td>Sender: classroomtools@163.com. Encrypted SMTP sends recipient addresses and verification messages to NetEase for registration and password resets. Support and privacy request emails are also processed and stored by NetEase under its applicable policies.</td></tr>
+<tr><td>SMS and online payment</td><td>Currently disabled. Providers and data processing will be disclosed before activation.</td></tr>
+</tbody></table>
+<p>We do not sell your data. The gateway operator, downstream recipients, locations, retention and training use have not been verified. We cannot promise that third parties do not retain inputs or use them for training. Submit teaching content without personal information. Before disclosing personal information to third parties or overseas recipients, recipients and requirements must be verified and required notices, consents and other obligations fulfilled. Acceptance of this policy does not replace separately required consent.</p>
+
+    <h2>5. Accounts and deletion</h2>
+    <p><b>Delete your account.</b> You can delete your account at any time on the "My account" page. You will need to enter your password and confirm. Deletion removes account data, tokens, codes, credits and history, cloud assistant chats and cloud Class Points from the live database. Purchases are unlinked but may retain transaction references and are not necessarily anonymous. Deletion cannot be undone and ends membership and credits; resolve refunds or disputes with the operator first. Statutory rights are not waived. Historical backups may retain earlier data solely for disaster recovery; confirmed deletion requests must be reapplied after restoration. Third-party data requires a separate deletion request.</p>
+    <p><b>Inactive accounts are deleted automatically:</b></p>
+    <ul>
+      <li>Free account: if you have <b>not logged in for 12 months</b>, the account is deleted automatically.</li>
+      <li>Accounts with a real credit balance: as long as purchased, rebate or operator-granted credits remain, the account is not deleted for inactivity. Welcome and invitation credits are free credits, are not a real balance and are used first.</li>
+      <li>Pro membership: while the membership is active, the account is not deleted for inactivity. After it ends, the 12 months are counted from the later of the last login and membership end date. If you have not logged in for 12 months from that date, the account is deleted automatically.</li>
+
+    </ul>
+    <p><b>Semester Garden data is not deleted when you delete your account</b>, because it is stored in your browser. You can clear it yourself by clearing your browser's site data.</p>
+
+    <h2>6. Your choices</h2>
+    <ul>
+      <li><b>Turn off anonymous statistics</b>: use the switch above.</li>
+      <li><b>Delete your account</b>: use "My account".</li>
+      <li><b>Delete your feedback</b>: contact us at the contact method in section 11.</li>
+      <li><b>Clear local data</b>: clear this site's data in your browser to remove the garden, class lists, class points and other local content.</li>
+    </ul>
+
+    <p>Use the contact method in section 11 to request access, copies, correction or deletion, withdraw consent-based authorization, or ask about processing rules. We verify identity using only necessary information and explain lawful reasons for refusal. Withdrawal may affect dependent features, without affecting unrelated features or the validity of earlier processing.</p>
+    <h2>7. Security</h2>
+    <ul>
+      <li>Passwords are stored as one-way hashes, not plaintext.</li>
+      <li>The public site uses HTTPS; current private testing uses an encrypted SSH tunnel.</li>
+      <li>Login and password reset have attempt limits to prevent guessing.</li>
+      <li>Only the necessary server ports are open.</li>
+    </ul>
+
+    <h2>8. Children</h2>
+    <p>ClassKit is for adult teachers; only adults may register. Do not let students register or submit their information to AI tools or feedback. Prefer non-identifying aliases for Class Points cloud sync. Real student data requires school authorization and a lawful basis. Data about children under 14 requires parental or guardian consent and special protection under applicable law; otherwise use local-only mode.</p>
+
+    <h2>9. Location of data</h2>
+    <p>The live database is hosted on Alibaba Cloud in mainland China; local browser data stays on your device. AI inputs go to a third-party gateway: the hosting location does not establish that all AI processing occurs in mainland China. Applicable laws of the People's Republic of China and other applicable mandatory protections govern processing.</p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>If we change how we collect data, we will update this page and the date at the top. Processing changes will be notified; renewed or separate consent will be obtained before relevant processing where required.</p>
+
+    <h2>11. Contact</h2>
+    <p>Operator: <span class="ph">[actual operator name]</span>; email: <a href="mailto:classroomtools@163.com">classroomtools@163.com</a>. For support, complaints and personal information access, correction and deletion requests.</p>
+    </div>
+
+    <p style="margin-top:32px"><a href="index.html" data-i18n="privacy.back"></a></p>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/analytics.js"></script>
+  <script src="assets/js/feedback.js"></script>
+  <script>
+    // Opt-out switch for anonymous usage statistics.
+    document.addEventListener('DOMContentLoaded', function () {
+      var box = document.getElementById('optout');
+      function draw() {
+        box.innerHTML = '';
+        if (!CK.analytics.configured) {
+          box.appendChild(CK.el('p', { text: CK.t('privacy.optout.none') }));
+          return;
+        }
+        var on = CK.analytics.isOn();
+        box.appendChild(CK.el('p', {}, [CK.el('b', { text: CK.t(on ? 'privacy.optout.on' : 'privacy.optout.off') })]));
+        box.appendChild(CK.el('button', {
+          type: 'button', class: 'btn', text: CK.t(on ? 'privacy.optout.turnOff' : 'privacy.optout.turnOn'),
+          onclick: function () { CK.analytics.setOptOut(on); draw(); }
+        }));
+        if (navigator.doNotTrack === '1') box.appendChild(CK.el('p', { class: 'hint', text: CK.t('privacy.optout.dnt') }));
+      }
+      draw();
+      document.addEventListener('ck:lang', draw);
+    });
+  </script>
+</body>
+</html>

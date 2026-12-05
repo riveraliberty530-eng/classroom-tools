@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Levels</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="voice-levels" data-root=".." data-title="tool.voice-levels.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage" id="stage"><div id="display" class="vl-display"></div></section>
+
+    <aside class="panel">
+      <h3 data-i18n="common.display"></h3>
+      <div class="field-label" data-i18n="vl.style"></div>
+      <div class="seg seg-block" id="styleSeg">
+        <button type="button" data-v="cards" data-i18n="vl.style.cards"></button>
+        <button type="button" data-v="stairs" data-i18n="vl.style.stairs"></button>
+      </div>
+      <div id="bgPicker"></div>
+
+      <h3 data-i18n="vl.edit"></h3>
+      <div class="hint" data-i18n="vl.editHint"></div>
+      <div id="editor"></div>
+      <div class="row-btns"><button type="button" class="btn btn-sm" id="resetText" data-i18n="vl.resetText"></button></div>
+
+      <div class="keys">
+        <div><span class="kbd">0</span>–<span class="kbd">4</span> <span data-i18n="keys.level"></span></div>
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tools/voice-levels.js"></script>
+</body>
+</html>

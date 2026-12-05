@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>服务条款 · Terms · ClassKit</title>
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .draft-banner { border: 2px dashed var(--warn); background: var(--surface); padding: 12px 16px; border-radius: var(--radius); margin: 16px 0; font-size: 14px; }
+    .ph { background: color-mix(in srgb, var(--warn) 22%, transparent); padding: 0 4px; border-radius: 4px; }
+    .prose .lang-en { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 8px; }
+  </style>
+</head>
+<body data-page="terms" data-root="." data-title="terms.title">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="home-wrap prose">
+    <div class="draft-banner"><b>草稿 · DRAFT</b>：运营者姓名尚未补齐，当前版本尚未正式发布。 Operator identity is required before publication.</div>
+
+    <h1>服务条款 <span class="muted" style="font-weight:500">· Terms of Service</span></h1>
+    <!-- Keep this version the same as TERMS_VERSION in server/accounts.mjs (stored when someone registers). -->
+    <p class="muted">版本 Version: 2026-10-12 · 最后更新：2026-10-12</p>
+
+    <h2>中文版</h2>
+
+    <h3>1. 适用范围</h3>
+    <p>ClassKit 是给老师在课堂上使用的小工具网站。请在使用前阅读这些条款。注册账号时，你需要勾选同意本条款和<a href="privacy.html">隐私说明</a>。</p>
+    <p>基础课堂工具（计时器、音浪小球、点名等）不需要注册即可免费使用。账号、点数、生图工作台、课堂助手和 Pro 功能只适用于注册用户。</p>
+
+    <h3>2. 谁可以注册</h3>
+    <ul>
+      <li>账号只能由<b>成年人</b>（通常是老师）注册。学生不能注册账号。</li>
+      <li>你需要提供真实、有效的邮箱，并妥善保管密码。发现异常登录请及时联系运营者；责任按实际过错及法律规定确定。</li>
+      <li>一个账号只供一个人使用，不能转让或出售。</li>
+    </ul>
+
+    <h3>3. 点数</h3>
+    <ul>
+      <li>点数用于生图工作台：每生成一张图片消耗一定点数。当前价格显示在工作台页面上（基础模型、Pro 模型分别计价）。</li>
+      <li>点数也用于课堂助手：<b>按实际用量（token）收费</b>，标准模型和 Pro 模型分别计价。每次模型调用先预留预计最高费用，按接口返回的用量结算并释放剩余预留；用量缺失时按输入和返回内容估算，该次费用不超过该次预留。缓存按明确返回的用量分类计费，每次调用向上取整到 0.001 点，多轮调用累计。中途停止或后续调用失败，已完成调用的费用仍会保留。课堂助手生成图片时，按生图价格另外收费。</li>
+      <li><b>图片生成失败会自动退回该图片的点数</b>，包括服务器中途重启的情况。</li>
+      <li>点数是本网站服务的计量单位，不能转让、交易或提现；依法应退还的已付款项不受此限制。</li>
+      <li><b>注销会删除账号和剩余点数，无法撤销。</b>如有退款或交易争议，请先联系运营者处理；依法享有的权利不受本条排除。</li>
+      <li>新注册的账号会获得赠送的欢迎点数（同一网络 24 小时内只赠送一次）。通过邀请获得的点数也属于赠送点数。</li>
+      <li>有真实点数余额（购买、返利或运营者发放的点数）的账号不会因为长期不登录被自动删除。赠送点数不算真实余额，使用时先扣赠送点数；只有赠送点数的账号仍按隐私说明的规则自动删除，赠送点数随账号一起删除。</li>
+      <li><b>点数不过期。</b></li>
+      <li>我们可能调整生图和课堂助手的点数价格。调整前会在网站上提前公布；已经扣除的点数不受影响。</li>
+    </ul>
+
+    <h3>4. 邀请好友</h3>
+    <ul>
+      <li>每位会员都有自己的邀请链接（在"我的账号"页面）。好友通过你的链接注册成功后：<b>你得 1 点，好友得 0.5 点</b>。</li>
+      <li>被你邀请的好友以后每次充值或开通会员，你会得到<b>付款金额 10% 的返利，自动变成点数</b>（按网站公布的点数价格换算）。返利只能是点数，不能提现。</li>
+      <li>为防止滥用：每位邀请人每 30 天最多获得 20 位好友的注册奖励；同一网络 24 小时内只有第一个通过邀请链接的注册有奖励。没有获得奖励的注册，双方都没有奖励。</li>
+      <li>好友的充值如果被退款，对应的返利会被扣回（已经用掉的点数不再扣回）。</li>
+      <li>用虚假账号、自己邀请自己或其他方式骗取奖励的，我们可以取消相关奖励和返利，并暂停账号。</li>
+      <li>邀请人看不到好友的邮箱或其他信息，只能看到邀请人数和获得的点数。</li>
+      <li>我们可能调整或停止邀请奖励，调整前会在网站上公布；已经发放的点数不受影响。</li>
+    </ul>
+
+    <h3>5. Pro 会员</h3>
+    <p>Pro 会员可以使用 Pro 高级生图模型和学期花园等功能。目前 Pro 会员由我们手动开通，没有在线付款。开通在线付款后，价格、续费和取消规则会在付款前清楚说明。</p>
+
+    <h3>6. 生图工作台和课堂助手的使用规则</h3>
+    <p>你不能用生图工作台或课堂助手生成、上传或输入：</p>
+    <ul>
+      <li>学生或其他真实人物的照片、姓名或其他个人信息；</li>
+      <li>色情、暴力、仇恨、骚扰或其他不适合课堂的内容；</li>
+      <li>冒充真实人物或机构的内容，或侵犯他人版权、商标的内容；</li>
+      <li>违法内容。</li>
+    </ul>
+    <p>AI 生成的图片和文字（包括课堂助手做的教案、练习纸、答案和评语）可能有错误或不合适。<b>用于课堂前请你自己检查</b>，保留服务提供的 AI 标识，并按适用规定及学校要求标注"AI 生成"。课堂助手不能代替你的专业判断。违规时可停止生成、限制功能或暂停账号，并在适当情况下说明理由和提供申诉渠道；终止服务时，剩余已付款权益按适用法律处理，不一律没收。</p>
+
+    <h3>7. 生成图片的使用</h3>
+    <p>图片和文字由第三方 AI 服务生成，可能不准确、与其他作品相似或涉及第三方权利。本网站不保证独创性、独占版权或商业授权。用于教学、公开发布或商业用途前，请核对素材来源、授权及第三方条款，取得必要许可；本网站不授予超出自身权利范围的使用权。</p>
+
+    <h3>8. 学生隐私</h3>
+    <p>请遵守你所在学校和地区的学生隐私规定。名单类工具的数据默认只保存在你自己的浏览器里；不要把学生的姓名、照片或其他个人信息输入生图工作台或反馈。</p>
+    <p><b>班级积分云同步（Pro）</b>会把班级名单（包括学生名字）和积分保存到你的账号。建议使用不关联真实身份的代号。开启前须确认学校授权及合法处理依据；涉及不满十四周岁未成年人的个人信息须依法取得监护人同意并落实专门保护要求，否则仅使用本地模式。我们只为了给你提供同步功能而保存这些数据，不会用于其他目的，也不会出售或用于广告。你可以随时关闭同步并删除云端副本。</p>
+
+    <h3>9. 服务的提供</h3>
+    <p>网站按"现状"提供。我们会尽力保持网站稳定，但可能因为维护、第三方服务（例如生图服务）故障或其他原因暂时无法使用，功能也可能调整或停止。免费工具可以随时变更。</p>
+
+    <h3>10. 责任限制</h3>
+    <p>各方按适用法律及实际过错承担责任。教师核验 AI 输出的要求不免除运营者依法应承担的服务、数据安全和个人信息保护义务。本协议不排除或限制消费者依法享有的权利，不免除因故意、重大过失或其他依法不得免责情形产生的责任。</p>
+
+    <h3>11. 终止</h3>
+    <p>你可以随时在"我的账号"页面注销账号。如果你违反这些条款，我们可以暂停或注销你的账号。</p>
+
+    <h3>12. 条款的变更</h3>
+    <p>我们可能更新这些条款，并更新顶部的版本和日期。重大变更会在网站上提前通知；必要时，会请你在继续使用付费功能前重新确认同意。</p>
+
+    <h3>13. 适用法律</h3>
+    <p>本协议适用中华人民共和国法律。争议可先联系运营者协商；协商不成，可依法向有管辖权的人民法院提起诉讼。其他依法适用的强制性保护规定不受本条排除。</p>
+
+    <h3>14. 联系我们</h3>
+    <p>运营者：<span class="ph">【实际运营者姓名】</span>；联系邮箱：<a href="mailto:classroomtools@163.com">classroomtools@163.com</a>。用于服务咨询、投诉、个人信息查阅、更正和删除申请。</p>
+
+    <div class="lang-en">
+    <h2>English version</h2>
+
+    <h3>1. Scope</h3>
+    <p>ClassKit is a website of small tools for teachers to use in class. Please read these terms before using the website. When you create an account, you must tick a box to agree to these terms and the <a href="privacy.html">Privacy Policy</a>.</p>
+    <p>The basic classroom tools (timer, noise balls, name picker and others) are free and need no account. Accounts, credits, the Image Workbench, the Classroom Assistant and Pro features apply only to registered users.</p>
+
+    <h3>2. Who can register</h3>
+    <ul>
+      <li>Only <b>adults</b> (usually teachers) may create accounts. Students may not create accounts.</li>
+      <li>You must give a real, working email address and keep your password safe. Report unauthorized access promptly; responsibility follows actual fault and applicable law.</li>
+      <li>One account is for one person. Accounts cannot be transferred or sold.</li>
+    </ul>
+
+    <h3>3. Credits</h3>
+    <ul>
+      <li>Credits are used in the Image Workbench: each generated image uses some credits. Current prices are shown on the workbench page (the basic and Pro models are priced separately).</li>
+      <li>Credits are also used by the Classroom Assistant: <b>charged by actual usage (tokens)</b>, with separate prices for the Standard and Pro models. Each model call reserves an estimated maximum, settles against reported usage and releases the remainder. Missing usage is estimated from input and returned content, no greater than that call's reservation. Cache categories are charged when explicitly reported; each call rounds up to 0.001 credit. Multiple calls accumulate charges; stopping or a later failure does not reverse completed-call charges. Images made by the assistant cost the normal image price.</li>
+      <li><b>If an image fails, the credits are returned automatically</b>, including when the server restarts in the middle.</li>
+      <li>Credits measure services on this website and cannot be transferred, traded or withdrawn as cash. This does not exclude refunds of payments where legally required.</li>
+      <li><b>Account deletion removes remaining credits and cannot be undone.</b> Resolve refunds or disputes with the operator first; statutory rights are not waived.</li>
+      <li>New accounts receive free welcome credits (once per network per 24 hours). Credits earned through invitations are also free credits.</li>
+      <li>Accounts with a real credit balance (purchased, rebate or operator-granted credits) are not deleted for inactivity. Free credits are not a real balance and are used first; an account holding only free credits is still deleted under the Privacy Policy's inactivity rule, together with those credits.</li>
+      <li><b>Credits do not expire.</b></li>
+      <li>We may change credit prices for images and the Classroom Assistant. Changes are announced on the website in advance; credits already used are not affected.</li>
+    </ul>
+
+    <h3>4. Inviting friends</h3>
+    <ul>
+      <li>Every member has an invite link (on the "My account" page). When a friend creates an account with your link: <b>you get 1 credit and your friend gets 0.5 credit</b>.</li>
+      <li>Each time a friend you invited pays for credits or a membership, you get a <b>rebate of 10% of the amount paid, added as credits</b> (converted at the credit price shown on the website). Rebates are only given as credits and cannot be paid out in cash.</li>
+      <li>To prevent abuse: an inviter gets sign-up rewards for at most 20 friends in 30 days, and only the first invited sign-up from one network in 24 hours is rewarded. When a sign-up is not rewarded, neither side gets a reward.</li>
+      <li>If a friend's payment is refunded, the matching rebate is taken back (credits already used are not taken back).</li>
+      <li>If rewards are obtained with fake accounts, by inviting yourself or in other dishonest ways, we may cancel those rewards and rebates and suspend the account.</li>
+      <li>Inviters cannot see their friends' email addresses or other details, only how many friends joined and the credits earned.</li>
+      <li>We may change or end invite rewards; changes are announced on the website first. Credits already given are not affected.</li>
+    </ul>
+
+    <h3>5. Pro membership</h3>
+    <p>Pro members can use the Pro image model, the Semester Garden and other Pro features. For now, Pro is given by us by hand; there is no online payment. When online payment starts, price, renewal and cancellation rules will be shown clearly before you pay.</p>
+
+    <h3>6. Rules for the Image Workbench and the Classroom Assistant</h3>
+    <p>You may not use the Image Workbench or the Classroom Assistant to create, upload or enter:</p>
+    <ul>
+      <li>photos, names or other personal information of students or other real people;</li>
+      <li>sexual, violent, hateful, harassing or other content that is not suitable for a classroom;</li>
+      <li>content that pretends to be a real person or organization, or that infringes copyrights or trademarks;</li>
+      <li>illegal content.</li>
+    </ul>
+    <p>AI images and text (including lesson plans, worksheets, answer keys and comments made by the Classroom Assistant) can be wrong or unsuitable. <b>Check everything yourself before using it in class</b>; the assistant does not replace your professional judgment. Keep service-provided AI labels and label content as AI-generated under applicable rules and school requirements. Violations may result in stopping generation, restricting features or suspending accounts, with reasons and an appeal channel where appropriate. Remaining paid rights on termination are handled under applicable law rather than automatically forfeited.</p>
+
+    <h3>7. Using generated images</h3>
+    <p>Third-party AI images and text may be inaccurate, resemble other works or involve third-party rights. We do not promise originality, exclusive copyright or commercial permission. Before teaching, publication or commercial use, check source materials, permissions and third-party terms and obtain necessary rights. We grant no rights beyond those we lawfully hold.</p>
+
+    <h3>8. Student privacy</h3>
+    <p>Follow your school's and region's rules on student privacy. Class lists in the tools are stored only in your own browser by default. Do not enter students' names, photos or other personal details in the Image Workbench or in feedback.</p>
+    <p><b>Class Points cloud sync (Pro)</b> saves class lists (including students' names) and points to your account. Prefer non-identifying aliases. Confirm school authorization and a lawful basis before enabling sync; data about children under 14 requires guardian consent and special protection under applicable law, otherwise use local-only mode. We keep this data only to provide sync to you, never for any other purpose, and never sell it or use it for advertising. You can turn sync off and delete the cloud copy at any time.</p>
+
+    <h3>9. Availability</h3>
+    <p>The website is provided "as is". We try to keep it working, but it may be unavailable at times because of maintenance, problems with third-party services (such as the image service) or other reasons, and features may change or end. Free tools may change at any time.</p>
+
+    <h3>10. Limitation of liability</h3>
+    <p>Responsibility follows applicable law and actual fault. Teacher review of AI output does not waive the operator's statutory service, security or privacy duties. These terms do not exclude consumer rights or liability for intent, gross negligence or other liability that cannot lawfully be excluded.</p>
+
+    <h3>11. Ending your use</h3>
+    <p>You can delete your account at any time on the "My account" page. If you break these terms, we may suspend or delete your account.</p>
+
+    <h3>12. Changes to these terms</h3>
+    <p>We may update these terms and the version and date at the top. We will announce important changes on the website in advance and, where needed, ask you to agree again before you keep using paid features.</p>
+
+    <h3>13. Governing law</h3>
+    <p>These terms are governed by the laws of the People's Republic of China. Seek resolution with the operator first; unresolved disputes may be brought before a court with lawful jurisdiction. Other applicable mandatory protections are not excluded.</p>
+
+    <h3>14. Contact</h3>
+    <p>Operator: <span class="ph">[actual operator name]</span>; email: <a href="mailto:classroomtools@163.com">classroomtools@163.com</a>. For support, complaints and personal information access, correction and deletion requests.</p>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/core.js"></script>
+</body>
+</html>

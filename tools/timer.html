@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timer</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="timer" data-root=".." data-title="tool.timer.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage" id="stage">
+      <div class="stage-center">
+        <input class="task-label" id="task" maxlength="60" data-i18n-attr="placeholder:timer.taskPlaceholder;aria-label:timer.task">
+        <div id="display" class="t-display"></div>
+        <div class="stage-controls">
+          <button type="button" class="btn btn-primary btn-xl" id="startBtn"></button>
+          <button type="button" class="btn btn-lg" id="resetBtn" data-i18n="timer.reset"></button>
+          <button type="button" class="btn btn-lg" id="plusBtn" data-i18n="timer.plus1"></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h3 data-i18n="common.display"></h3>
+      <div class="field-label" data-i18n="timer.style"></div>
+      <div class="seg seg-block seg-wrap" id="styleSeg">
+        <button type="button" data-v="ring" data-i18n="timer.style.ring"></button>
+        <button type="button" data-v="pie" data-i18n="timer.style.pie"></button>
+        <button type="button" data-v="bar" data-i18n="timer.style.bar"></button>
+        <button type="button" data-v="water" data-i18n="timer.style.water"></button>
+        <button type="button" data-v="score" data-i18n="timer.style.score"></button>
+      </div>
+      <div id="bgPicker"></div>
+
+      <h3 data-i18n="timer.mode"></h3>
+      <div class="seg seg-block" id="modeSeg">
+        <button type="button" data-v="down" data-i18n="timer.countdown"></button>
+        <button type="button" data-v="up" data-i18n="timer.stopwatch"></button>
+      </div>
+
+      <div id="downOpts">
+        <h3 data-i18n="timer.presets"></h3>
+        <div class="presets" id="presets"></div>
+        <div class="field-label" data-i18n="timer.custom"></div>
+        <div class="time-inputs">
+          <input class="input" type="number" id="mins" min="0" max="180" data-i18n-attr="aria-label:timer.minutes">
+          <span data-i18n="timer.minShort"></span>
+          <input class="input" type="number" id="secs" min="0" max="59" data-i18n-attr="aria-label:timer.seconds">
+          <span data-i18n="timer.secShort"></span>
+          <button type="button" class="btn btn-sm" id="setBtn" data-i18n="timer.set"></button>
+        </div>
+
+        <h3 data-i18n="timer.end"></h3>
+        <div class="seg seg-block" id="endSeg">
+          <button type="button" data-v="chime" data-i18n="timer.sound.chime"></button>
+          <button type="button" data-v="alarm" data-i18n="timer.sound.alarm"></button>
+          <button type="button" data-v="off" data-i18n="timer.sound.off"></button>
+        </div>
+        <label class="check"><input type="checkbox" id="flash"> <span data-i18n="timer.flash"></span></label>
+        <label class="check"><input type="checkbox" id="lastMin"> <span data-i18n="timer.lastMinute"></span></label>
+      </div>
+
+      <div class="keys">
+        <div><span class="kbd">Space</span> <span data-i18n="keys.startPause"></span></div>
+        <div><span class="kbd">R</span> <span data-i18n="keys.reset"></span></div>
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tools/timer.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>课堂助手 · ClassKit</title>
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/assistant.css">
+</head>
+<body class="asst-page c-create" data-page="assistant" data-root="" data-title="tool.assistant.name">
+<header class="topbar" id="topbar"></header>
+
+<main id="main">
+  <!-- Checking the login -->
+  <div class="empty-state" id="asstLoading" role="status"><span class="spinner" aria-hidden="true"></span> <span data-i18n="common.loading"></span></div>
+  <div class="empty-state hidden" id="asstFail">
+    <p data-i18n="common.networkError"></p>
+    <button class="btn" type="button" id="asstRetry" data-i18n="common.retry"></button>
+  </div>
+
+  <!-- Not logged in -->
+  <section class="gate hidden" id="gate" aria-labelledby="gateTitle">
+    <div class="gate-icon"><span class="ti c-create gate-tile" data-icon="t-chat" aria-hidden="true"></span></div>
+    <h1 class="gate-title" id="gateTitle" data-i18n="gate.asst.title"></h1>
+    <p class="gate-lead" data-i18n="gate.asst.lead"></p>
+    <ul class="gate-list">
+      <li data-i18n="gate.asst.b1"></li><li data-i18n="gate.asst.b2"></li><li data-i18n="gate.asst.b3"></li>
+    </ul>
+    <div class="gate-actions">
+      <a class="btn btn-primary btn-lg" href="/account?next=%2Fassistant" data-i18n="gate.login"></a>
+      <a class="btn btn-lg" href="/account?next=%2Fassistant#register" data-i18n="gate.register"></a>
+    </div>
+    <p class="gate-foot"><span data-i18n="gate.asst.cost"></span> · <a href="/" data-i18n="gate.backHome"></a></p>
+  </section>
+
+  <div class="asst hidden" id="app">
+    <aside class="asst-side" id="side">
+      <div class="asst-side-top">
+        <button class="btn btn-primary" id="newChat" type="button">＋ <span data-i18n="asst.new"></span></button>
+        <button class="btn" id="appsBtn" type="button"><span class="ic-slot" data-icon="i-grid" aria-hidden="true"></span> <span data-i18n="asst.apps"></span></button>
+        <button class="btn" id="profileBtn" type="button"><span class="ic-slot" data-icon="i-user" aria-hidden="true"></span> <span data-i18n="asst.profile"></span></button>
+      </div>
+      <div class="asst-convs" id="convList" data-i18n-attr="aria-label:asst.convs.label"></div>
+      <div class="asst-side-foot"><div id="storageNote"></div></div>
+    </aside>
+    <div class="asst-scrim hidden" id="scrim"></div>
+
+    <section class="asst-main">
+      <div class="asst-head">
+        <button class="icon-btn asst-menu-btn" id="menuBtn" type="button" aria-expanded="false" data-i18n-attr="aria-label:asst.convs.label;title:asst.convs.label">☰</button>
+        <label for="tier" data-i18n="asst.model"></label>
+        <select class="input asst-tier" id="tier"></select>
+        <a class="hidden asst-pro-link" id="tierLink" href="/account#plan" data-i18n="nav.learnPro"></a>
+        <span class="grow"></span>
+        <span class="credits" id="balance"></span>
+      </div>
+      <div class="asst-thread-wrap" id="msgs"><div class="asst-inner" id="thread"></div></div>
+      <div class="asst-composer">
+        <div class="asst-inner">
+          <div class="notice is-warn hidden" id="creditNotice"></div>
+          <textarea class="input" id="input" data-i18n-attr="placeholder:asst.input.ph;aria-label:asst.input.label"></textarea>
+          <div class="asst-row">
+            <span class="hint grow" id="composeHint" data-i18n="asst.input.hint"></span>
+            <span class="hint" id="count"></span>
+            <button class="btn hidden" id="stopBtn" type="button" data-i18n="asst.stop"></button>
+            <button class="btn btn-primary" id="sendBtn" type="button" data-i18n="asst.send"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="dialog" id="profileDlg" aria-labelledby="profileTitle">
+  <form method="dialog" id="profileForm">
+    <div class="dialog-head"><h2 class="dialog-title" id="profileTitle" data-i18n="asst.profile.title"></h2></div>
+    <div class="dialog-body">
+      <p class="hint" data-i18n="asst.profile.intro"></p>
+      <label class="field-label" for="pGrade" data-i18n="asst.profile.grade"></label><input class="input" id="pGrade" maxlength="60" data-i18n-attr="placeholder:asst.profile.gradePh">
+      <label class="field-label" for="pSubject" data-i18n="asst.profile.subject"></label><input class="input" id="pSubject" maxlength="80" data-i18n-attr="placeholder:asst.profile.subjectPh">
+      <label class="field-label" for="pSize" data-i18n="asst.profile.size"></label><input class="input" id="pSize" maxlength="20" data-i18n-attr="placeholder:asst.profile.sizePh">
+      <label class="field-label" for="pLang" data-i18n="asst.profile.lang"></label><input class="input" id="pLang" maxlength="40" data-i18n-attr="placeholder:asst.profile.langPh">
+      <label class="field-label" for="pNotes" data-i18n="asst.profile.notes"></label><textarea class="input" id="pNotes" maxlength="600" rows="3" data-i18n-attr="placeholder:asst.profile.notesPh"></textarea>
+      <p class="hint" id="profileWhere"></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn" value="cancel" type="submit" data-i18n="common.cancel"></button>
+      <button class="btn btn-primary" value="save" type="submit" id="profileSave" data-i18n="common.save"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog wide" id="appsDlg" aria-labelledby="appsTitle">
+  <div class="dialog-head"><h2 class="dialog-title" id="appsTitle"><span class="ic-slot" data-icon="i-grid" aria-hidden="true"></span> <span data-i18n="asst.apps.title"></span></h2><button class="icon-btn" type="button" id="appsClose" data-i18n-attr="aria-label:common.close;title:common.close">✕</button></div>
+  <div class="dialog-body" id="appsLib"></div>
+  <div class="dialog-foot"></div>
+</dialog>
+
+<dialog class="dialog" id="formDlg" aria-labelledby="formTitle">
+  <form id="appForm" novalidate>
+    <div class="dialog-head"><h2 class="dialog-title" id="formTitle"></h2><button class="icon-btn" type="button" id="formClose" data-i18n-attr="aria-label:common.close;title:common.close">✕</button></div>
+    <div class="dialog-body">
+      <p class="hint" id="formDesc"></p>
+      <div id="formFields"></div>
+      <div class="field-error" id="formErr" role="alert"></div>
+      <p class="hint" id="formNote" data-i18n="asst.form.note"></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn" type="button" id="formCancel" data-i18n="common.cancel"></button>
+      <button class="btn btn-primary" type="submit" id="formGo"><span class="ic-slot" data-icon="i-spark" aria-hidden="true"></span> <span data-i18n="asst.form.go"></span></button>
+    </div>
+  </form>
+</dialog>
+
+<div class="present hidden" id="flash" role="dialog" aria-modal="true" aria-label="单词卡">
+  <div class="present-bar"><b id="fcTitle"></b><span class="grow"></span><span id="fcCount"></span><button class="btn btn-lg" id="fcShuffle" type="button"><span class="ic-slot" data-icon="i-reset" aria-hidden="true"></span> 打乱</button><button class="btn btn-lg" id="fcClose" type="button">✕ 退出 (Esc)</button></div>
+  <div class="present-card" id="fcCard" role="button" tabindex="0"></div>
+  <div class="present-nav">
+    <button class="btn btn-lg" id="fcPrev" type="button">← 上一张</button>
+    <button class="btn btn-primary btn-lg" id="fcFlip" type="button">翻面 (空格)</button>
+    <button class="btn btn-lg" id="fcNext" type="button">下一张 →</button>
+  </div>
+</div>
+
+<div class="present hidden" id="stage" role="dialog" aria-modal="true" aria-label="课堂问答">
+  <div class="present-bar"><b id="stTitle"></b><span class="grow"></span><span id="stCount"></span><button class="btn btn-lg" id="stClose" type="button">✕ 退出 (Esc)</button></div>
+  <div class="present-q" id="stQ"></div>
+  <div class="present-opts" id="stOpts"></div>
+  <div class="present-exp" id="stExp"></div>
+  <div class="present-nav">
+    <button class="btn btn-lg" id="stPrev" type="button">← 上一题</button>
+    <button class="btn btn-primary btn-lg" id="stReveal" type="button">显示答案 (空格)</button>
+    <button class="btn btn-lg" id="stNext" type="button">下一题 →</button>
+  </div>
+</div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/analytics.js"></script>
+<script src="/assets/js/feedback.js"></script>
+<script src="/assets/js/assistant-apps.js"></script>
+<script src="/assets/js/pages/assistant.js"></script>
+</body>
+</html>

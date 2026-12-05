@@ -1,0 +1,3 @@
+# Login settings and the statistics database stay on the server only.
+config.json
+data/

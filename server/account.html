@@ -1,0 +1,201 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>我的账号 · ClassKit</title>
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/account.css">
+</head>
+<body data-page="account" data-root="" data-title="nav.account">
+<header class="topbar" id="topbar"></header>
+
+<main id="main" class="acct-page">
+  <div class="notice hidden" id="nextHint" role="status"></div>
+  <h1 class="acct-h1" data-i18n="nav.account"></h1>
+  <p class="acct-lead" id="acctLead" data-i18n="acct.guest.lead"></p>
+
+  <!-- First check of the login state -->
+  <div class="empty-state" id="acctLoading" role="status">
+    <span class="spinner" aria-hidden="true"></span> <span data-i18n="common.loading"></span>
+  </div>
+  <div class="empty-state hidden" id="acctLoadFail">
+    <p data-i18n="common.networkError"></p>
+    <button class="btn" type="button" id="acctRetry" data-i18n="common.retry"></button>
+  </div>
+
+  <!-- Logged out -->
+  <div class="acct-grid hidden" id="guest">
+    <section class="box acct-form" aria-labelledby="authTitle">
+      <h2 class="hidden" id="authTitle" data-i18n="nav.account"></h2>
+      <div class="seg seg-block acct-tabs" role="tablist" id="acctTabs" data-i18n-attr="aria-label:acct.tabs.label">
+        <button type="button" role="tab" id="tab-login" data-tab="login" aria-selected="true" aria-controls="loginForm" data-i18n="nav.login"></button>
+        <button type="button" role="tab" id="tab-register" data-tab="register" aria-selected="false" aria-controls="regForm" tabindex="-1" data-i18n="nav.register"></button>
+      </div>
+
+      <form id="loginForm" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <label class="field-label" for="l-email" data-i18n="acct.email"></label>
+        <input class="input" id="l-email" type="email" autocomplete="username" required>
+        <div class="field-label"><label for="l-pass" data-i18n="acct.password"></label><a href="#reset" id="forgotLink" data-i18n="acct.forgot"></a></div>
+        <input class="input" id="l-pass" type="password" autocomplete="current-password" required>
+        <button class="btn btn-primary btn-block acct-submit" type="submit" data-i18n="acct.login.submit"></button>
+      </form>
+
+      <form id="regForm" class="hidden" role="tabpanel" aria-labelledby="tab-register" novalidate>
+        <div class="notice is-ok hidden" id="refHint"></div>
+        <label class="field-label" for="r-email" data-i18n="acct.email"></label>
+        <div class="acct-row">
+          <input class="input" id="r-email" type="email" autocomplete="email" required>
+          <button class="btn" type="button" data-send="register" data-i18n="acct.code.send"></button>
+        </div>
+        <div class="field-error" id="e-r-email" role="alert"></div>
+        <label class="field-label" for="r-code" data-i18n="acct.code.label"></label>
+        <input class="input" id="r-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+        <label class="field-label" for="r-phone" data-i18n="acct.phone.label"></label>
+        <div class="acct-row">
+          <select class="input acct-cc" id="r-cc" data-i18n-attr="aria-label:acct.phone.cc"><option value="+1" data-i18n="acct.cc.us"></option><option value="+86" data-i18n="acct.cc.cn"></option></select>
+          <input class="input" id="r-phone" inputmode="tel" autocomplete="tel-national">
+        </div>
+        <p class="hint" data-i18n="acct.phone.hint"></p>
+        <label class="field-label" for="r-pass" data-i18n="acct.pass.new"></label>
+        <input class="input" id="r-pass" type="password" autocomplete="new-password" required>
+        <p class="hint" data-i18n="acct.pass.hint"></p>
+        <label class="check acct-agree"><input type="checkbox" id="r-agree"> <span data-i18n-html="acct.agree.html"></span></label>
+        <div class="field-error" id="e-r-agree" role="alert"></div>
+        <button class="btn btn-primary btn-block acct-submit" type="submit" data-i18n="acct.register.submit"></button>
+      </form>
+
+      <form id="resetForm" class="hidden" novalidate>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetBack" data-i18n="acct.reset.back"></button>
+        <h2 class="acct-reset-title" data-i18n="acct.reset.title"></h2>
+        <label class="field-label" for="p-email" data-i18n="acct.email"></label>
+        <div class="acct-row">
+          <input class="input" id="p-email" type="email" autocomplete="email" required>
+          <button class="btn" type="button" data-send="reset" data-i18n="acct.code.send"></button>
+        </div>
+        <div class="field-error" id="e-p-email" role="alert"></div>
+        <label class="field-label" for="p-code" data-i18n="acct.code.label"></label>
+        <input class="input" id="p-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+        <label class="field-label" for="p-pass" data-i18n="acct.pass.newReset"></label>
+        <input class="input" id="p-pass" type="password" autocomplete="new-password" required>
+        <button class="btn btn-primary btn-block acct-submit" type="submit" data-i18n="acct.reset.submit"></button>
+      </form>
+
+      <div class="hidden" id="guestMsg" role="status"></div>
+    </section>
+
+    <aside class="box acct-why" aria-labelledby="whyTitle">
+      <h2 class="box-title" id="whyTitle" data-i18n="acct.why.title"></h2>
+      <ul class="acct-why-list">
+        <li><span class="ic-slot" data-icon="i-chat" aria-hidden="true"></span> <span data-i18n="acct.why.asst"></span></li>
+        <li><span class="ic-slot" data-icon="i-image" aria-hidden="true"></span> <span data-i18n="acct.why.wb"></span></li>
+        <li><span class="ic-slot" data-icon="i-spark" aria-hidden="true"></span> <span data-i18n="acct.why.pro"></span></li>
+        <li><span class="ic-slot" data-icon="i-gift" aria-hidden="true"></span> <span data-i18n="acct.why.free"></span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Logged in -->
+  <div class="hidden" id="member">
+    <nav class="acct-nav" data-i18n-attr="aria-label:acct.nav.label">
+      <a class="btn btn-sm" href="#overview" data-i18n="acct.nav.overview"></a>
+      <a class="btn btn-sm" href="#plan" data-i18n="acct.nav.plan"></a>
+      <a class="btn btn-sm" href="#credits" data-i18n="acct.nav.credits"></a>
+      <a class="btn btn-sm" href="#invite" data-i18n="acct.nav.invite"></a>
+      <a class="btn btn-sm" href="#security" data-i18n="acct.nav.security"></a>
+    </nav>
+
+    <section class="box acct-section" id="overview" aria-labelledby="overviewTitle">
+      <h2 class="hidden" id="overviewTitle" data-i18n="acct.nav.overview"></h2>
+      <div class="acct-over">
+        <div>
+          <p class="acct-plan-line"><span class="badge-pro hidden" id="planPro">PRO</span> <span class="acct-plan" id="planBadge"></span></p>
+          <dl class="acct-dl">
+            <dt data-i18n="acct.m.email"></dt><dd id="m-email"></dd>
+            <dt data-i18n="acct.m.phone"></dt><dd id="m-phone"></dd>
+          </dl>
+        </div>
+        <div class="acct-credit-card">
+          <div class="box-sub" data-i18n="acct.m.credits"></div>
+          <div class="acct-bignum" id="m-credits"></div>
+        </div>
+      </div>
+      <div class="acct-quick">
+        <a class="btn" href="/assistant"><span class="ic-slot" data-icon="i-chat" aria-hidden="true"></span> <span data-i18n="tool.assistant.name"></span></a>
+        <a class="btn" href="/workbench"><span class="ic-slot" data-icon="i-image" aria-hidden="true"></span> <span data-i18n="tool.workbench.name"></span></a>
+        <a class="btn" href="/tools/semester-garden.html"><span class="ic-slot" data-icon="i-star" aria-hidden="true"></span> <span data-i18n="tool.semester-garden.name"></span> <span class="badge-pro" id="sgBadge">PRO</span></a>
+      </div>
+      <div class="notice is-ok hidden" id="memberMsg" role="status"></div>
+    </section>
+
+    <section class="box acct-section" id="plan" aria-labelledby="planTitle">
+      <div class="box-head"><h2 class="box-title" id="planTitle" data-i18n="acct.plan.title"></h2></div>
+      <p><b data-i18n="acct.plan.status"></b>: <span id="m-pro"></span></p>
+      <p class="acct-includes-title" data-i18n="acct.plan.includes"></p>
+      <ul class="acct-includes">
+        <li data-i18n="acct.plan.i1"></li>
+        <li data-i18n="acct.plan.i2"></li>
+        <li data-i18n="acct.plan.i3"></li>
+        <li data-i18n="acct.plan.i4"></li>
+        <li data-i18n="acct.plan.i5"></li>
+      </ul>
+      <div id="proUpgrade"></div>
+      <p class="hint" id="proHint"></p>
+    </section>
+
+    <section class="box acct-section" id="credits" aria-labelledby="creditsTitle">
+      <div id="creditBox">
+        <div class="box-head"><h2 class="box-title" id="creditsTitle" data-i18n="acct.credits.title"></h2></div>
+        <p class="hint" data-i18n="acct.credits.note"></p>
+        <div class="notice is-warn hidden" id="creditLow"></div>
+        <div class="acct-table-wrap">
+          <table class="acct-ledger">
+            <thead><tr><th scope="col" data-i18n="acct.ledger.time"></th><th scope="col" data-i18n="acct.ledger.type"></th><th scope="col" data-i18n="acct.ledger.change"></th><th scope="col" data-i18n="acct.ledger.balance"></th></tr></thead>
+            <tbody id="ledger"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="ledgerEmpty"><div class="empty-state-icon" data-icon="i-spark" aria-hidden="true"></div><p class="empty-state-title" data-i18n="acct.ledger.emptyTitle"></p></div>
+      </div>
+    </section>
+
+    <section class="box acct-section" id="invite" aria-labelledby="inviteTitle">
+      <div id="inviteBox">
+        <div class="box-head"><h2 class="box-title" id="inviteTitle" data-i18n="acct.invite.title"></h2></div>
+        <p class="hint" id="inviteRules"></p>
+        <div class="acct-row">
+          <input class="input" id="inviteLink" readonly data-i18n-attr="aria-label:acct.invite.link">
+          <button class="btn" type="button" id="copyInvite" data-i18n="common.copy"></button>
+        </div>
+        <p class="hint" id="inviteStats"></p>
+      </div>
+    </section>
+
+    <section class="box box-danger acct-section" id="security" aria-labelledby="securityTitle">
+      <div class="box-head"><h2 class="box-title" id="securityTitle" data-i18n="acct.sec.title"></h2></div>
+      <button class="btn" id="logout" type="button" data-i18n="nav.logout"></button>
+      <details class="acct-delete">
+        <summary data-i18n="acct.del.summary"></summary>
+        <p class="hint" data-i18n="acct.del.text"></p>
+        <p class="field-error" id="d-credits"></p>
+        <label class="field-label" for="d-pass" data-i18n="acct.del.pass"></label>
+        <input class="input" id="d-pass" type="password" autocomplete="current-password">
+        <label class="check"><input type="checkbox" id="d-confirm"> <span data-i18n="acct.del.confirm"></span></label>
+        <button class="btn btn-danger" id="deleteBtn" type="button" data-i18n="acct.del.submit"></button>
+        <div class="hidden" id="deleteMsg" role="status"></div>
+      </details>
+    </section>
+  </div>
+
+  <p class="acct-foot"><a href="/privacy.html" data-i18n="nav.privacy"></a> · <a href="/terms.html" data-i18n="nav.terms"></a></p>
+</main>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/analytics.js"></script>
+<script src="/assets/js/feedback.js"></script>
+<script src="/assets/js/pages/account.js"></script>
+</body>
+</html>

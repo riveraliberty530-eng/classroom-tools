@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassKit</title>
+  <meta name="description" content="Free classroom tools for the projector: noise meter, timers, class schedule countdown, class board, class points with a class shop, name picker, groups and dice. Works offline, no sign-up.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="home" data-root="." data-title="home.title">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="home-wrap">
+    <section class="hero">
+      <div>
+        <h1 data-i18n-html="home.h1"></h1>
+        <p class="lead" data-i18n="home.lead"></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="tools/noise-balls.html" data-i18n="home.ctaBalls"></a>
+          <a class="btn btn-lg" href="#tools" data-i18n="home.ctaAll"></a>
+        </div>
+        <div class="badges">
+          <span class="badge" data-i18n="home.badge.free"></span>
+          <span class="badge" data-i18n="home.badge.offline"></span>
+          <span class="badge" data-i18n="home.badge.noSignup"></span>
+          <span class="badge" data-i18n="home.badge.private"></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="bezel"><div class="hero-screen"><canvas id="heroCanvas"></canvas></div></div></div>
+    </section>
+
+    <section class="tools-home" id="tools">
+      <div class="tools-bar">
+        <label class="tools-search">
+          <span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
+          <input type="search" id="toolSearch" class="input" autocomplete="off" data-i18n-attr="placeholder:home.searchPh;aria-label:home.searchLabel">
+          <span class="kbd" aria-hidden="true">/</span>
+        </label>
+        <div class="cat-chips" id="catChips" role="group" data-i18n-attr="aria-label:home.catLabel"></div>
+      </div>
+      <div id="toolResults"></div>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="home.tipsTitle"></h2>
+      <div class="tips">
+        <div class="tip"><b data-i18n="home.tip1.t"></b><p data-i18n="home.tip1.d"></p></div>
+        <div class="tip"><b data-i18n="home.tip2.t"></b><p data-i18n="home.tip2.d"></p></div>
+        <div class="tip"><b data-i18n="home.tip3.t"></b><p data-i18n="home.tip3.d"></p></div>
+        <div class="tip"><b data-i18n="home.tip4.t"></b><p data-i18n-html="home.tip4.d"></p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div data-i18n="home.footer"></div>
+      <div>© <span id="year"></span> <span data-i18n="site.name"></span> · <span data-i18n="site.version"></span></div>
+      <div><a href="privacy.html" data-i18n="home.privacyLink"></a> · <a href="terms.html" data-i18n="home.termsLink"></a></div>
+    </footer>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/analytics.js"></script>
+  <script src="assets/js/feedback.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

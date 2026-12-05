@@ -1,0 +1,279 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学期花园 · ClassKit</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="semester-garden" data-root=".." data-title="tool.semester-garden.name">
+<header class="topbar" id="topbar"></header>
+<main id="main" class="sg-wrap">
+  <div class="sg-head">
+    <div>
+      <h1 data-i18n="tool.semester-garden.name"></h1>
+      <p data-i18n="sg.lead"></p>
+    </div>
+    <span class="badge-pro hidden" id="proBadge" data-i18n="sg.badge"></span>
+  </div>
+
+  <!-- Not Pro: explain and lock -->
+  <section class="gate hidden" id="locked" aria-labelledby="lockTitle">
+    <div class="gate-icon" aria-hidden="true">🌱</div>
+    <p><span class="badge-pro">PRO</span></p>
+    <h2 class="gate-title" id="lockTitle" data-i18n="gate.sg.title"></h2>
+    <p class="gate-lead" data-i18n="gate.sg.lead"></p>
+    <p class="gate-lead" id="lockText"></p>
+    <div class="gate-actions"><a class="btn btn-primary btn-lg" href="#" id="lockBtn"></a></div>
+    <p class="gate-foot"><a href="../index.html" data-i18n="gate.backHome"></a></p>
+  </section>
+
+  <!-- Pro: the garden -->
+  <div id="garden" class="hidden">
+    <section class="box sg-card">
+      <h2 data-i18n="sg.setup.title"></h2>
+      <div class="sg-row">
+        <label for="sgName" data-i18n="sg.name"></label>
+        <input class="input" id="sgName" maxlength="40" data-i18n-attr="placeholder:sg.name.ph">
+        <label for="sgStart" data-i18n="sg.start"></label>
+        <input class="input" type="date" id="sgStart">
+        <label for="sgEnd" data-i18n="sg.end"></label>
+        <input class="input" type="date" id="sgEnd">
+        <button class="btn btn-sm" type="button" id="sgSave" data-i18n="sg.save"></button>
+      </div>
+      <div class="sg-msg" id="setMsg" role="status"></div>
+      <p class="sg-note" data-i18n="sg.saveNote"></p>
+    </section>
+
+    <section class="box sg-card">
+      <h2 id="todayTitle" data-i18n="sg.today.title"></h2>
+      <div class="sg-row">
+        <button class="btn btn-primary" type="button" id="plantBtn"></button>
+        <button class="btn btn-sm hidden" type="button" id="undoBtn" data-i18n="sg.undo"></button>
+      </div>
+      <div class="sg-msg" id="todayMsg" role="status"></div>
+    </section>
+
+    <section class="box sg-card">
+      <h2 id="gardenTitle" data-i18n="sg.garden.title"></h2>
+      <div class="sg-stats">
+        <span><b id="stPlanted">0</b><span data-i18n="sg.stat.planted"></span></span>
+        <span><b id="stDays">0</b><span data-i18n="sg.stat.days"></span></span>
+        <span><b id="stLeft">0</b><span data-i18n="sg.stat.left"></span></span>
+        <span><b id="stRate">—</b><span data-i18n="sg.stat.rate"></span></span>
+      </div>
+      <div class="sg-grid" id="grid" data-i18n-attr="aria-label:sg.grid.label"></div>
+      <p class="sg-note" data-i18n="sg.grid.note"></p>
+    </section>
+
+    <section class="box sg-card">
+      <h2 data-i18n="sg.backup.title"></h2>
+      <div class="sg-row">
+        <button class="btn btn-sm" type="button" id="exportBtn" data-i18n="sg.export"></button>
+        <label class="btn btn-sm" for="importFile" data-i18n="sg.import"></label>
+        <input type="file" id="importFile" accept="application/json" class="hidden">
+        <button class="btn btn-sm btn-ghost-danger" type="button" id="resetAll" data-i18n="sg.reset"></button>
+      </div>
+      <div class="sg-msg" id="backupMsg" role="status"></div>
+    </section>
+  </div>
+</main>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/feedback.js"></script>
+<script src="../assets/js/semester.js"></script>
+<script>
+(function () {
+  var MAX_DAYS = CKSemester.MAX_DAYS;
+  var PLANTS = ['🌷', '🌱', '🌻', '🌼', '🌸', '🌳'];
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k, v) { return CK.t(k, v); };
+
+  // Dates and storage come from assets/js/semester.js (shared with the quiet tools).
+  var fmt = CKSemester.fmt, parse = CKSemester.parse, addDays = CKSemester.addDays, daysBetween = CKSemester.daysBetween;
+  // "Today" is read again on every action: the page may stay open past midnight in a classroom.
+  var TODAY = CKSemester.today();
+  function refreshToday() { TODAY = CKSemester.today(); }
+  var defaults = CKSemester.defaults, load = CKSemester.load, save = CKSemester.save;
+
+  var data = null;
+  function persist() { return save(data); }
+
+  // Messages are remembered as keys so they can be redrawn when the language changes.
+  var msgs = {};
+  function msg(id, key, kind, vars) {
+    msgs[id] = key ? { key: key, kind: kind, vars: vars } : null;
+    var el = $(id);
+    el.textContent = key ? t(key, vars) : '';
+    el.className = 'sg-msg' + (kind ? ' ' + kind : '');
+  }
+
+  // ----- plant choice: stable for each day -----
+  function plantFor(day) { var n = daysBetween(data.start, day); return PLANTS[Math.abs(n * 7 + day.charCodeAt(9)) % PLANTS.length]; }
+
+  function render() {
+    refreshToday();
+    $('sgName').value = data.name;
+    $('sgStart').value = data.start;
+    $('sgEnd').value = data.end;
+
+    var total = daysBetween(data.start, data.end) + 1;
+    var planted = Object.keys(data.days).filter(function (d) { return data.days[d] && d >= data.start && d <= data.end; }).length;
+    var elapsed = Math.max(0, Math.min(total, daysBetween(data.start, TODAY) + 1));
+    $('stPlanted').textContent = planted;
+    $('stDays').textContent = total;
+    $('stLeft').textContent = Math.max(0, total - elapsed);
+    $('stRate').textContent = elapsed > 0 ? Math.round((planted / elapsed) * 100) + '%' : '—';
+
+    var grid = $('grid');
+    grid.innerHTML = '';
+    for (var i = 0; i < total; i++) {
+      var day = addDays(data.start, i);
+      var cell = document.createElement('div');
+      cell.className = 'sg-cell';
+      cell.title = day;
+      if (day > TODAY) cell.classList.add('future');
+      else if (day === TODAY) cell.classList.add('today');
+      if (data.days[day]) {
+        cell.classList.add('planted');
+        cell.textContent = plantFor(day);
+      } else if (day < TODAY) {
+        cell.classList.add('missed');
+      }
+      var d = document.createElement('span');
+      d.className = 'd';
+      d.textContent = parse(day).getDate();
+      cell.appendChild(d);
+      grid.appendChild(cell);
+    }
+
+    var isToday = !!data.days[TODAY];
+    var inSemester = TODAY >= data.start && TODAY <= data.end;
+    $('plantBtn').disabled = isToday || !inSemester;
+    $('plantBtn').textContent = t(isToday ? 'sg.planted' : 'sg.plant');
+    $('undoBtn').classList.toggle('hidden', !isToday);
+    if (!inSemester) msg('todayMsg', 'sg.msg.outside', '');
+    else if (msgs.todayMsg && msgs.todayMsg.key === 'sg.msg.outside') msg('todayMsg', '');
+  }
+
+  function changeWithSave(fn, where) {
+    refreshToday();
+    fn();
+    if (!persist()) msg(where, 'sg.msg.saveFail', 'err');
+    render();
+  }
+
+  $('plantBtn').onclick = function () {
+    changeWithSave(function () { data.days[TODAY] = true; }, 'todayMsg');
+    msg('todayMsg', 'sg.msg.plantedNow', 'ok');
+  };
+  $('undoBtn').onclick = function () {
+    changeWithSave(function () { delete data.days[TODAY]; }, 'todayMsg');
+    msg('todayMsg', 'sg.msg.undone', '');
+  };
+
+  $('sgSave').onclick = function () {
+    var name = $('sgName').value.trim().slice(0, 40) || t('sg.defaultName');
+    var start = $('sgStart').value, end = $('sgEnd').value;
+    if (!start || !end) return msg('setMsg', 'sg.err.dates', 'err');
+    var span = daysBetween(start, end);
+    if (span < 0) return msg('setMsg', 'sg.err.order', 'err');
+    if (span + 1 > MAX_DAYS) return msg('setMsg', 'sg.err.max', 'err', { n: MAX_DAYS });
+    changeWithSave(function () { data.name = name; data.start = start; data.end = end; }, 'setMsg');
+    msg('setMsg', 'sg.msg.saved', 'ok');
+  };
+
+  // ----- backup -----
+  $('exportBtn').onclick = function () {
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'semester-garden-' + TODAY + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    msg('backupMsg', 'sg.msg.exported', 'ok');
+  };
+  $('importFile').onchange = function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var d = JSON.parse(reader.result);
+        var DATE = /^\d{4}-\d{2}-\d{2}$/;
+        if (!d || !DATE.test(d.start) || !DATE.test(d.end) || !d.days || typeof d.days !== 'object' || Array.isArray(d.days)) throw new Error('bad');
+        var span = daysBetween(d.start, d.end);
+        if (!(span >= 0) || span + 1 > MAX_DAYS) throw new Error('range');
+        // Keep only real day entries, and a short plain-text name.
+        var days = {};
+        Object.keys(d.days).forEach(function (k) { if (DATE.test(k) && d.days[k] === true) days[k] = true; });
+        d = { name: String(d.name || t('sg.defaultName')).slice(0, 40), start: d.start, end: d.end, days: days };
+        if (!confirm(t('sg.confirm.import'))) return;
+        data = d;
+        changeWithSave(function () {}, 'backupMsg');
+        msg('backupMsg', 'sg.msg.imported', 'ok');
+      } catch (e) {
+        msg('backupMsg', 'sg.err.badFile', 'err');
+      }
+    };
+    reader.readAsText(f);
+    this.value = '';
+  };
+
+  $('resetAll').onclick = function () {
+    if (!confirm(t('sg.confirm.reset'))) return;
+    data = defaults();
+    changeWithSave(function () {}, 'backupMsg');
+    msg('backupMsg', 'sg.msg.reset', 'ok');
+  };
+
+  // ----- Pro check (the server knows the membership; the garden itself stays in this browser) -----
+  var lock = null; // { textKey, btnKey, href, reload }
+  function drawLocked() {
+    if (!lock) return;
+    $('lockText').textContent = t(lock.textKey);
+    $('lockBtn').textContent = t(lock.btnKey);
+    $('lockBtn').setAttribute('href', lock.href);
+    $('lockBtn').onclick = lock.reload ? function (e) { e.preventDefault(); location.reload(); } : null;
+  }
+  function showLocked(textKey, btnKey, href, reload) {
+    lock = { textKey: textKey, btnKey: btnKey, href: href, reload: reload };
+    drawLocked();
+    $('locked').classList.remove('hidden');
+    $('garden').classList.add('hidden');
+  }
+  function unlock() {
+    $('locked').classList.add('hidden');
+    $('garden').classList.remove('hidden');
+    $('proBadge').classList.remove('hidden');
+    data = load();
+    render();
+  }
+
+  document.addEventListener('ck:lang', function () {
+    drawLocked();
+    Object.keys(msgs).forEach(function (id) { var m = msgs[id]; if (m) msg(id, m.key, m.kind, m.vars); });
+    if (data) render();
+  });
+
+  var NEXT = '../account?next=%2Ftools%2Fsemester-garden.html';
+  if (location.protocol === 'file:') {
+    showLocked('gate.sg.offline', 'gate.backHome', '../index.html');
+  } else {
+    (CK.account.ready || Promise.resolve()).then(function () {
+      var st = CK.account.state;
+      if (st === 'guest') showLocked('gate.sg.guest', 'gate.login', NEXT);
+      else if (st === 'member' && CK.account.user.plan === 'pro') unlock();
+      else if (st === 'member') showLocked('gate.sg.free', 'gate.learnPro', '../account#plan');
+      else showLocked('gate.sg.error', 'common.retry', 'semester-garden.html', true);
+    });
+  }
+})();
+</script>
+</body>
+</html>

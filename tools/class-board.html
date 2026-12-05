@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Board</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="class-board" data-root=".." data-title="tool.class-board.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage" id="stage">
+      <div class="cb-stage" id="body"></div>
+      <div class="cp-overlay" id="overlay" hidden></div>
+    </section>
+
+    <aside class="panel">
+      <h3 data-i18n="roster.class"></h3>
+      <select class="input" id="classSel" data-i18n-attr="aria-label:roster.class"></select>
+
+      <h3 data-i18n="cb.homework"></h3>
+      <textarea class="input" id="homework" rows="4" maxlength="600" data-i18n-attr="placeholder:cb.homeworkPh"></textarea>
+
+      <h3 data-i18n="cb.notice"></h3>
+      <textarea class="input" id="notice" rows="3" maxlength="600" data-i18n-attr="placeholder:cb.noticePh"></textarea>
+
+      <h3 data-i18n="cb.duty"></h3>
+      <div class="hint" data-i18n="cb.dutyHint"></div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-sm btn-primary" id="dutyBtn" data-i18n="cb.editDuty"></button>
+      </div>
+
+      <h3 data-i18n="cb.events"></h3>
+      <div class="hint" data-i18n="cb.eventsHint"></div>
+      <div id="events"></div>
+
+      <h3 data-i18n="cb.cards"></h3>
+      <label class="check"><input type="checkbox" data-show="duty"> <span data-i18n="cb.duty"></span></label>
+      <label class="check"><input type="checkbox" data-show="homework"> <span data-i18n="cb.homework"></span></label>
+      <label class="check"><input type="checkbox" data-show="notice"> <span data-i18n="cb.notice"></span></label>
+      <label class="check"><input type="checkbox" data-show="points"> <span data-i18n="cb.points"></span></label>
+      <label class="check"><input type="checkbox" data-show="events"> <span data-i18n="cb.events"></span></label>
+      <div id="bgPicker"></div>
+
+      <h3 data-i18n="cb.linked"></h3>
+      <div class="hint" data-i18n="cb.linkedHint"></div>
+      <div class="row-btns">
+        <a class="btn btn-sm" href="schedule.html" data-i18n="cb.goSchedule"></a>
+        <a class="btn btn-sm" href="class-points.html" data-i18n="cb.goPoints"></a>
+      </div>
+
+      <h3 data-i18n="cp.data"></h3>
+      <div class="hint" data-i18n="cb.dataHint"></div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-sm" id="exportBtn" data-i18n="cp.export"></button>
+        <label class="btn btn-sm" for="importFile" data-i18n="cp.import"></label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+
+      <div class="keys">
+        <div><span class="kbd">D</span> <span data-i18n="cb.editDuty"></span></div>
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/roster.js"></script>
+  <script src="../assets/js/schedule-core.js"></script>
+  <script src="../assets/js/tools/class-board.js"></script>
+</body>
+</html>

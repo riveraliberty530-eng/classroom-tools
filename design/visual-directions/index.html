@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassKit 视觉方向</title>
+<style>
+  :root { --bg:#f6f3ec; --card:#fff; --ink:#1c2230; --muted:#5d6576; --line:#e3dccd; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Segoe UI',system-ui,'PingFang SC','Microsoft YaHei',sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:40px 16px 60px; }
+  h1 { margin:0 0 6px; font-size:32px; }
+  .lead { color:var(--muted); margin:0 0 28px; font-size:17px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } }
+  a.card { display:flex; flex-direction:column; gap:10px; padding:22px; border-radius:18px; background:var(--card); border:1px solid var(--line); color:inherit; text-decoration:none; transition:transform .15s, box-shadow .15s; }
+  a.card:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(28,34,48,.12); }
+  .swatch { height:120px; border-radius:12px; display:grid; place-items:center; font-size:44px; font-weight:800; }
+  .a .swatch { background:linear-gradient(135deg,#fff4dc,#ffd9e6 55%,#e6dcff); color:#6b3df0; }
+  .b .swatch { background:linear-gradient(135deg,#faf8f3,#eef4f0); color:#0F6E5A; border:1px solid #e6e1d6; }
+  .c .swatch { background:#121318; color:#FFD23F; letter-spacing:.04em; }
+  .d .swatch { position:relative; overflow:hidden; background:linear-gradient(135deg,#FAF6EF,#FFF3D6 58%,#E5F4EE); color:#0B7A62; border:1px solid #EAE3D6; }
+  .d .swatch::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#FF7A5C 0 20%,#FFBE2E 20% 40%,#2EC495 40% 60%,#44A8F5 60% 80%,#9B7DF8 80%); }
+  .rec { display:inline-block; vertical-align:middle; margin-left:6px; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px; background:#1c2230; color:#FFD23F; }
+  h2 { margin:0; font-size:22px; }
+  .tag { color:var(--muted); font-size:15px; line-height:1.6; margin:0; }
+  .meta { font-size:14px; color:var(--muted); margin:0; }
+  .tips { margin-top:30px; padding:18px 20px; border-radius:14px; background:#efeae0; font-size:15px; line-height:1.7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ClassKit 视觉方向 · 三选一 + 混合版 D</h1>
+  <p class="lead">同样的 5 个画面（首页、计时器、学生看到的大屏、课堂助手、配色与组件），三种不同风格。凭第一感觉挑就好，也可以说"A 的颜色 + B 的布局"。D 就是按"B 为底、加上 A 和 C 的长处"做出来的混合版。</p>
+  <div class="grid">
+    <a class="card a" href="a-playground.html">
+      <div class="swatch">A</div>
+      <h2>A · 晴朗操场</h2>
+      <p class="tag">糖果色贴纸风：奶油底、葡萄紫主色、按钮带厚底边，舞台是会庆祝的插画场景。像 Duolingo / ClassDojo。</p>
+      <p class="meta">最适合：K–5 小学、班级气氛活泼 · 工作量 M–L</p>
+    </a>
+    <a class="card b" href="b-calm-studio.html">
+      <div class="swatch">B</div>
+      <h2>B · 素雅 Calm Studio</h2>
+      <p class="tag">界面克制、舞台欢快：墨色 + 暖白纸色 + 黑板绿，彩色只出现在舞台和庆祝时刻。像 Notion / Apple。</p>
+      <p class="meta">最适合：想显得专业、可信、愿意付费 · 工作量 M</p>
+    </a>
+    <a class="card c" href="c-spotlight.html">
+      <div class="swatch">C</div>
+      <h2>C · 大屏剧场</h2>
+      <p class="tag">深色舞台 + 聚光灯 + 黄底黑字记分牌式超大数字，每个工具分组一种"队色"。像比赛记分牌。</p>
+      <p class="meta">最适合：大教室、后排远、喜欢比赛仪式感 · 工作量 M</p>
+    </a>
+    <a class="card d" href="d-bright-studio.html">
+      <div class="swatch">D</div>
+      <h2>D · 明亮书房 <span class="rec">推荐 · 混合版</span></h2>
+      <p class="tag">B 为底 + A 的温度 + C 的投屏力量：暖白底、翡翠绿主色、5 个分类色当路标、彩色工具图标、有手感的按钮；舞台大数字、可选记分牌样式和"时间到"庆祝。</p>
+      <p class="meta">最适合：既要专业可信、又要课堂有活力 · 工作量 M</p>
+    </a>
+  </div>
+  <div class="tips">
+    看的时候注意：① 大数字和名字在远处是否看得清；② 你自己每天打开会不会喜欢；③ 课堂助手那一页像不像一个值得付费的产品。<br>
+    效果图是静态样稿，按钮不能点。详细对比见同目录的 <code>README.md</code>。
+  </div>
+</main>
+</body>
+</html>

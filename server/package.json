@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "nodemailer": "10.1.0"
+  },
+  "name": "classkit-server",
+  "private": true
+}

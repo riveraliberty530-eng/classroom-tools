@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Points</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="class-points" data-root=".." data-title="tool.class-points.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage" id="stage">
+      <div class="cp-stage">
+        <div class="cp-bar">
+          <div class="seg" id="modeSeg">
+            <button type="button" data-v="students" data-i18n="cp.mode.students"></button>
+            <button type="button" data-v="groups" data-i18n="cp.mode.groups"></button>
+            <button type="button" data-v="class" data-i18n="cp.mode.class"></button>
+          </div>
+          <div class="seg" id="sortSeg">
+            <button type="button" data-v="order" data-i18n="cp.sort.order"></button>
+            <button type="button" data-v="points" data-i18n="cp.sort.points"></button>
+          </div>
+          <span class="spacer"></span>
+          <button type="button" class="btn" id="selectBtn" data-i18n="cp.select"></button>
+          <button type="button" class="btn" id="everyoneBtn" data-i18n="cp.everyone"></button>
+          <button type="button" class="btn" id="shopBtn" data-i18n="cp.shop"></button>
+          <button type="button" class="btn btn-primary" id="boardBtn" data-i18n="cp.board"></button>
+        </div>
+        <div class="cp-selbar" id="selBar" hidden>
+          <span id="selCount"></span>
+          <button type="button" class="btn btn-sm" id="selAll" data-i18n="cp.selAll"></button>
+          <button type="button" class="btn btn-sm" id="selNone" data-i18n="cp.selNone"></button>
+          <button type="button" class="btn btn-sm btn-primary" id="selGive" data-i18n="cp.selGive"></button>
+        </div>
+        <div class="cp-body" id="body"></div>
+      </div>
+      <div class="cp-overlay" id="overlay" hidden></div>
+    </section>
+
+    <aside class="panel">
+      <h3 data-i18n="cp.behaviors"></h3>
+      <div class="hint" data-i18n="cp.behaviorsHint"></div>
+      <div id="behaviors"></div>
+
+      <h3 data-i18n="cp.groupsTitle"></h3>
+      <div id="groupsEditor"></div>
+
+      <h3 data-i18n="common.display"></h3>
+      <label class="check"><input type="checkbox" id="petsChk"> <span data-i18n="cp.showPets"></span></label>
+      <label class="check"><input type="checkbox" id="jarChk"> <span data-i18n="cp.jarFromAll"></span></label>
+      <label class="check"><input type="checkbox" id="soundChk"> <span data-i18n="cp.sound"></span></label>
+      <label class="field-label" for="semDate" data-i18n="cp.semStart"></label>
+      <input type="date" class="input" id="semDate">
+      <div id="bgPicker"></div>
+
+      <h3 data-i18n="roster.title"></h3>
+      <div class="hint" data-i18n="cp.rosterHint"></div>
+      <div id="roster"></div>
+
+      <h3 data-i18n="cp.history"></h3>
+      <div id="history" class="cp-history"></div>
+
+      <h3 data-i18n="cp.data"></h3>
+      <div class="hint" data-i18n="cp.dataHint"></div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-sm" id="csvBtn" data-i18n="cp.csv"></button>
+        <button type="button" class="btn btn-sm" id="exportBtn" data-i18n="cp.export"></button>
+        <label class="btn btn-sm" for="importFile" data-i18n="cp.import"></label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button type="button" class="btn btn-sm btn-ghost-danger" id="resetBtn" data-i18n="cp.reset"></button>
+      </div>
+
+      <div class="cp-sync-wrap" hidden>
+        <h3 data-i18n="cp.sync"></h3>
+        <div id="syncBox" class="cp-sync"></div>
+      </div>
+
+      <div class="keys">
+        <div><span class="kbd">S</span> <span data-i18n="cp.shop"></span></div>
+        <div><span class="kbd">L</span> <span data-i18n="cp.board"></span></div>
+        <div><span class="kbd">U</span> <span data-i18n="cp.undoLast"></span></div>
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/roster.js"></script>
+  <script src="../assets/js/tools/class-points.js"></script>
+</body>
+</html>

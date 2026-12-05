@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group Maker</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="group-maker" data-root=".." data-title="tool.group-maker.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage" id="stage">
+      <div class="groups-stage">
+        <div class="groups-head">
+          <button type="button" class="btn btn-primary btn-lg" id="makeBtn" data-i18n="groups.make"></button>
+          <button type="button" class="btn btn-lg" id="printBtn" data-i18n="groups.print"></button>
+          <span class="muted" id="summary"></span>
+        </div>
+        <div class="groups" id="groups"></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h3 data-i18n="groups.how"></h3>
+      <div class="seg seg-block" id="modeSeg">
+        <button type="button" data-v="count" data-i18n="groups.byCount"></button>
+        <button type="button" data-v="size" data-i18n="groups.bySize"></button>
+      </div>
+      <label class="field-label" for="num"><span id="numLabel"></span><span class="val" id="numVal"></span></label>
+      <input type="range" id="num" min="2" max="12" step="1">
+
+      <h3 data-i18n="common.display"></h3>
+      <div class="field-label" data-i18n="groups.naming"></div>
+      <div class="seg seg-block seg-wrap" id="nameSeg">
+        <button type="button" data-v="number" data-i18n="groups.naming.number"></button>
+        <button type="button" data-v="animal" data-i18n="groups.naming.animal"></button>
+        <button type="button" data-v="space" data-i18n="groups.naming.space"></button>
+        <button type="button" data-v="fruit" data-i18n="groups.naming.fruit"></button>
+      </div>
+      <label class="check"><input type="checkbox" id="leader"> <span data-i18n="groups.leader"></span></label>
+      <div id="bgPicker"></div>
+
+      <h3 data-i18n="roster.title"></h3>
+      <div id="roster"></div>
+
+      <div class="keys">
+        <div><span class="kbd">Space</span> <span data-i18n="keys.makeGroups"></span></div>
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/roster.js"></script>
+  <script src="../assets/js/tools/group-maker.js"></script>
+</body>
+</html>

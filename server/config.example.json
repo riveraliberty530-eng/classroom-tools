@@ -1,0 +1,89 @@
+{
+  "host": "127.0.0.1",
+  "port": 8080,
+  "siteDir": "..",
+  "dataFile": "data/stats.db",
+  "tzOffsetHours": -5,
+  "secureCookie": true,
+  "trustProxy": true,
+  "allowedOrigin": "",
+  "adminUser": "",
+  "passwordHash": "",
+  "workbench": {
+    "basic": [
+      {
+        "name": "main",
+        "keyFile": "secrets/grok-image.json",
+        "model": "grok-imagine-image-2.0",
+        "format": "grok"
+      },
+      {
+        "name": "backup1",
+        "keyFile": "",
+        "model": "",
+        "format": "grok"
+      }
+    ],
+    "pro": [
+      {
+        "name": "main",
+        "keyFile": "secrets/grok-image.json",
+        "model": "grok-imagine-image-2.0",
+        "format": "grok"
+      },
+      {
+        "name": "backup1",
+        "keyFile": "",
+        "model": "",
+        "format": "grok"
+      }
+    ],
+    "basicCost": "0.1",
+    "proCost": "0.12"
+  },
+  "mail": {
+    "provider": "none",
+    "host": "",
+    "port": 465,
+    "keyFile": "secrets/smtp.json",
+    "maxPerDay": 100
+  },
+  "signupBonus": "1",
+  "referral": {
+    "inviterReward": "1",
+    "inviteeReward": "0.5",
+    "monthlyLimit": 20,
+    "rebatePercent": 10,
+    "creditsPerUSD": ""
+  },
+  "assistant": {
+    "_note": "Set model to your Grok chat model id and pricing before the assistant turns on. A tier without pricing stays off. Reasoning effort is fixed to medium in the code. See docs/GROK.md.",
+    "basic": [
+      {
+        "name": "main",
+        "keyFile": "secrets/grok-chat.json",
+        "model": ""
+      },
+      {
+        "name": "backup1",
+        "keyFile": "",
+        "model": ""
+      }
+    ],
+    "pro": [
+      {
+        "name": "main",
+        "keyFile": "secrets/grok-chat.json",
+        "model": ""
+      },
+      {
+        "name": "backup1",
+        "keyFile": "",
+        "model": ""
+      }
+    ],
+    "pricing": {},
+    "maxOutputTokens": 6000,
+    "maxConcurrent": 20
+  }
+}

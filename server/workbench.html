@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>生图工作台 · ClassKit</title>
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/workbench.css">
+</head>
+<body class="c-create" data-page="workbench" data-root="" data-title="tool.workbench.name">
+<header class="topbar" id="topbar"></header>
+
+<main id="main" class="wb">
+  <div class="wb-head">
+    <div>
+      <h1 class="wb-title" data-i18n="wb.title"></h1>
+      <p class="wb-sub" data-i18n="wb.sub"></p>
+    </div>
+    <details class="wb-guide" id="guide">
+      <summary id="guideToggle" data-i18n="wb.guide.title"></summary>
+      <ol>
+        <li data-i18n-html="wb.guide.1"></li>
+        <li data-i18n-html="wb.guide.2"></li>
+        <li data-i18n-html="wb.guide.3"></li>
+        <li data-i18n-html="wb.guide.4"></li>
+        <li data-i18n-html="wb.guide.5"></li>
+        <li data-i18n-html="wb.guide.6"></li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="wb-grid">
+    <section class="box wb-form" aria-label="form">
+      <div class="field-label"><span data-i18n="wb.step.model"></span></div>
+      <div class="choice-row" role="group" data-i18n-attr="aria-label:wb.step.model">
+        <button type="button" class="choice" id="m-basic" aria-pressed="true" data-model="basic"><b data-i18n="wb.model.basic"></b><small data-i18n-html="wb.model.basicSub"></small></button>
+        <button type="button" class="choice" id="m-pro" aria-pressed="false" data-model="pro"><b><span data-i18n="wb.model.pro"></span> <span class="badge-pro">PRO</span></b><small data-i18n-html="wb.model.proSub"></small></button>
+      </div>
+      <p class="hint" id="modelHint"></p>
+      <p class="hint" id="who" role="status"></p>
+
+      <div class="field-label"><span data-i18n="wb.mode.label"></span></div>
+      <div class="seg seg-block" role="group" data-i18n-attr="aria-label:wb.mode.label">
+        <button type="button" id="x-text" aria-pressed="true" data-mode="text" data-i18n="wb.mode.text"></button>
+        <button type="button" id="x-image" aria-pressed="false" data-mode="image" data-i18n="wb.mode.image"></button>
+      </div>
+      <div class="hidden" id="uploadRow">
+        <label class="field-label" for="file" data-i18n="wb.ref.label"></label>
+        <input class="input" type="file" id="file" accept="image/png,image/jpeg,image/webp">
+        <img id="preview" class="wb-preview hidden" data-i18n-attr="alt:wb.ref.alt" alt="">
+      </div>
+
+      <div class="field-label"><label for="prompt" data-i18n="wb.prompt.label"></label><span class="val"><span id="count">0</span>/1000</span></div>
+      <textarea class="input" id="prompt" maxlength="1000" data-i18n-attr="placeholder:wb.prompt.ph"></textarea>
+      <p class="hint" data-i18n="wb.prompt.max"></p>
+      <div class="field-label"><span data-i18n="wb.ex.label"></span></div>
+      <div class="chips">
+        <button class="chip" type="button" data-ex="wb.ex.1.prompt" data-i18n="wb.ex.1.label"></button>
+        <button class="chip" type="button" data-ex="wb.ex.2.prompt" data-i18n="wb.ex.2.label"></button>
+        <button class="chip" type="button" data-ex="wb.ex.3.prompt" data-i18n="wb.ex.3.label"></button>
+      </div>
+
+      <div class="field-label"><label for="aspect" id="aspectLabel" data-i18n="wb.aspect.label"></label></div>
+      <select class="input wb-aspect" id="aspect">
+        <option value="16:9" data-i18n="wb.aspect.169"></option>
+        <option value="1:1" data-i18n="wb.aspect.11"></option>
+        <option value="9:16" data-i18n="wb.aspect.916"></option>
+        <option value="4:3">4:3</option>
+        <option value="3:4">3:4</option>
+      </select>
+      <p class="hint" id="aspectNote"></p>
+
+      <div class="wb-gen">
+        <section class="gate is-inline hidden" id="genGate" aria-labelledby="genGateTitle">
+          <div class="gate-icon"><span class="ti c-create gate-tile" data-icon="t-image" aria-hidden="true"></span></div>
+          <h2 class="gate-title" id="genGateTitle" data-i18n="gate.wb.title"></h2>
+          <p class="gate-lead" data-i18n="gate.wb.lead"></p>
+          <div class="gate-actions">
+            <a class="btn btn-primary" id="gateLogin" href="/account?next=%2Fworkbench" data-i18n="gate.login"></a>
+            <a class="btn" id="gateRegister" href="/account?next=%2Fworkbench#register" data-i18n="gate.register"></a>
+          </div>
+        </section>
+        <div class="notice is-warn hidden" id="genNotice"></div>
+        <button class="btn btn-primary btn-lg btn-block" id="go" type="button"></button>
+        <div class="wb-quota"><span class="credits" id="quota"></span></div>
+      </div>
+    </section>
+
+    <section class="box wb-out" aria-labelledby="outTitle">
+      <h2 class="hidden" id="outTitle" data-i18n="wb.out.title"></h2>
+      <div class="empty-state" id="resultEmpty">
+        <div class="empty-state-icon" data-icon="i-image" aria-hidden="true"></div>
+        <p class="empty-state-title" data-i18n="wb.result.emptyTitle"></p>
+        <p data-i18n="wb.result.emptyText"></p>
+      </div>
+      <div class="hidden" id="status" role="status"></div>
+      <div class="hidden" id="result">
+        <img id="out" data-i18n-attr="alt:wb.out.alt" alt="">
+        <p><a id="dl" class="btn" download="classkit-image.png" href="#" data-i18n="wb.dl"></a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/analytics.js"></script>
+<script src="/assets/js/feedback.js"></script>
+<script src="/assets/js/pages/workbench.js"></script>
+</body>
+</html>

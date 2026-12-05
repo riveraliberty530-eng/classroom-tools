@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>运营看板 · ClassKit</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f3ef; --surface: #fcfcfb; --line: #e4e2da; --grid: #ebe9e2;
+  --text: #0b0b0b; --text-2: #52514e; --muted: #7a7974;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a;
+  --brand: #2a78d6; --critical: #c53030; --good: #187a3f;
+  --font: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #111110; --surface: #1a1a19; --line: #2e2e2b; --grid: #262624;
+    --text: #ffffff; --text-2: #c3c2b7; --muted: #8f8e86;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+    --brand: #3987e5; --critical: #ff8a8a; --good: #5fd08f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 18px; margin: 0; }
+.top .spacer { flex: 1; }
+.badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #fff3cd; color: #7a5200; }
+.seg { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.seg button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--text-2); padding: 5px 12px; border-radius: 7px; cursor: pointer; }
+.seg button.on { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.btn { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 6px 12px; border-radius: 9px; cursor: pointer; }
+.btn:focus-visible, .seg button:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 2px; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+.meta { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 20px; margin-bottom: 18px; }
+section h2 { font-size: 17px; margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+section h2 .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--brand); color: #fff; font-size: 13px; }
+section h2 small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.kpi .label { font-size: 13px; color: var(--text-2); }
+.kpi .value { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.kpi .sub { font-size: 12px; color: var(--muted); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin: 10px 0 4px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .axis text { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+.chart .grid line { stroke: var(--grid); stroke-width: 1; }
+.chart .label { fill: var(--text-2); font-size: 12px; font-family: var(--font); font-variant-numeric: tabular-nums; }
+.chart .cat { fill: var(--text); font-size: 13px; font-family: var(--font); }
+.tip { position: absolute; pointer-events: none; z-index: 3; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.12); white-space: nowrap; display: none; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--text-2); font-weight: 600; font-size: 13px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+details { margin-top: 10px; font-size: 14px; }
+summary { cursor: pointer; color: var(--text-2); }
+.empty { color: var(--muted); font-size: 14px; padding: 14px 0 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } .kpi .value { font-size: 24px; } }
+.status-bad { color: var(--critical); font-weight: 700; }
+.status-ok { color: var(--good); font-weight: 700; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.pick { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-2); }
+.pick input { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); }
+.pick.on input { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--critical); color: #fff; font-size: 12px; font-weight: 700; }
+.chart.clickable svg { cursor: pointer; }
+.fb-item { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+.fb-item.is-new { border-left: 4px solid var(--brand); }
+.fb-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--text-2); }
+.fb-kind { font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--text); }
+.fb-msg { white-space: pre-wrap; word-break: break-word; margin: 8px 0; font-size: 15px; }
+.fb-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.fb-actions .btn { font-size: 13px; padding: 4px 10px; }
+.btn.danger { color: var(--critical); }
+#fbTabs { margin-top: 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>ClassKit 运营看板</h1>
+  <span class="badge" id="demoBadge" hidden>示例数据</span>
+  <div class="spacer"></div>
+  <div class="seg" id="range" role="group" aria-label="时间范围">
+    <button type="button" data-r="today">今天</button>
+    <button type="button" data-r="yesterday">昨天</button>
+    <button type="button" data-r="7">近 7 天</button>
+    <button type="button" data-r="30" class="on">近 30 天</button>
+    <button type="button" data-r="90">近 90 天</button>
+  </div>
+  <label class="pick" id="pickWrap">按天查看 <input type="date" id="pickDay" aria-label="选择近 30 天内的某一天"></label>
+  <a class="btn" href="#feedback">用户反馈 <span class="count" id="fbCount" hidden></span></a>
+  <button type="button" class="btn" id="refresh">刷新</button>
+  <form method="post" action="/admin/logout" style="margin:0"><button class="btn" type="submit">退出登录</button></form>
+</header>
+
+<main>
+  <p class="meta" id="meta">加载中…</p>
+
+  <section>
+    <h2><span class="n">1</span>网站有没有人用 <small>每天访问次数、估算访客数</small></h2>
+    <div class="kpis" id="k1"></div>
+    <div class="legend" id="lg1"></div>
+    <div class="chart" id="c1"></div>
+    <p class="hint" id="c1hint"></p>
+    <details><summary id="t1sum">查看每日数据表</summary><div id="t1"></div></details>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>哪个工具受欢迎 <small>各工具打开、使用和完成次数</small></h2>
+    <div class="legend" id="lg2"></div>
+    <div class="chart" id="c2"></div>
+    <div id="t2"></div>
+    <p class="hint">「使用」= 打开后真正用过（例如开始计时、转动转盘、开启麦克风），每次打开最多记 1 次。「完成」只适用于计时器、安静挑战、安静花园。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>使用是否顺畅 <small>麦克风授权失败、功能错误、有效使用时长</small></h2>
+    <div class="kpis" id="k3"></div>
+    <div class="two">
+      <div><h3 style="font-size:14px;margin:12px 0 0">麦克风失败原因</h3><div id="t3a"></div></div>
+      <div><h3 style="font-size:14px;margin:12px 0 0">功能错误（最近 20 种）</h3><div id="t3b"></div></div>
+    </div>
+    <p class="hint">「有效使用时长」= 工具页面在屏幕上可见的时间。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>有没有持续使用 <small>同一浏览器的回访情况</small></h2>
+    <div class="kpis" id="k4"></div>
+    <div class="legend" id="lg4"></div>
+    <div class="chart" id="c4"></div>
+    <p class="hint">访客按浏览器里的随机编号区分：同一位老师换电脑或清除浏览器数据，会被算成新访客。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>能否变现 <small>付费介绍点击、下单和支付成功</small></h2>
+    <div id="c5"></div>
+  </section>
+
+  <section id="feedback">
+    <h2><span class="n">✉</span>用户反馈 <small>老师在网站里提交的问题和建议</small></h2>
+    <div class="seg" id="fbTabs" role="group" aria-label="反馈状态">
+      <button type="button" data-s="new" class="on">未读</button>
+      <button type="button" data-s="read">已读</button>
+      <button type="button" data-s="done">已处理</button>
+      <button type="button" data-s="all">全部</button>
+    </div>
+    <div id="fbList"></div>
+  </section>
+
+  <section>
+    <h2>访客构成 <small>语言、地区、网站版本</small></h2>
+    <div class="two" id="extra"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var TOOL_NAMES = {
+    'noise-balls': '音浪小球', 'quiet-challenge': '安静挑战', 'quiet-garden': '安静花园', 'voice-levels': '音量等级图',
+    'timer': '计时器', 'name-picker': '随机点名', 'group-maker': '随机分组', 'dice': '课堂骰子', 'class-points': '班级积分', 'schedule': '课程表', 'class-board': '班务大屏'
+  };
+  var MIC_REASONS = {
+    denied: '用户拒绝了麦克风权限', nomic: '没有找到麦克风', busy: '麦克风被其他软件占用',
+    insecure: '页面不安全（不是 https）', unsupported: '浏览器不支持', error: '其他错误'
+  };
+  var demo = /[?&]demo=1/.test(location.search);
+  var range = '30'; // 'today' | 'yesterday' | 'YYYY-MM-DD' | '7' | '30' | '90'
+  function pad(h) { return (h < 10 ? '0' : '') + h; }
+  function setRange(r) {
+    range = r;
+    var isDay = /^\d{4}-/.test(r);
+    $('range').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-r') === r); });
+    $('pickDay').value = isDay ? r : '';
+    $('pickWrap').classList.toggle('on', isDay);
+  }
+  var data = null;
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n || 0).toLocaleString('zh-CN'); }
+  function pct(a, b) { return b ? Math.round((a / b) * 1000) / 10 + '%' : '—'; }
+  function dur(sec) {
+    sec = Math.round(sec || 0);
+    if (sec < 60) return sec + ' 秒';
+    if (sec < 3600) return Math.round(sec / 60) + ' 分钟';
+    return (Math.round(sec / 360) / 10) + ' 小时';
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function kpis(el, items) {
+    el.innerHTML = items.map(function (k) {
+      return '<div class="kpi"><div class="label">' + esc(k.label) + '</div><div class="value">' + esc(k.value) + '</div>' + (k.sub ? '<div class="sub">' + k.sub + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  function legend(el, series) {
+    el.innerHTML = series.map(function (s) { return '<span><i style="background:var(' + s.color + ')"></i>' + esc(s.name) + '</span>'; }).join('');
+  }
+  function table(el, head, rows, numCols) {
+    if (!rows.length) { el.innerHTML = '<p class="empty">暂无数据</p>'; return; }
+    el.innerHTML = '<table><thead><tr>' + head.map(function (h, i) { return '<th' + (numCols.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + esc(h) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr>' + r.map(function (c, i) { return '<td' + (numCols.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table>';
+  }
+  /** Axis maximum with 4 gridline steps that are whole numbers (1, 2, 3, 4, 5, 6, 8, 10 × 10^n). */
+  function niceMax(v) {
+    var raw = Math.max(1, v / 4);
+    var p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 3, 4, 5, 6, 8, 10].map(function (k) { return k * p; }).filter(function (x) { return x >= raw; })[0];
+    return Math.max(4, step * 4);
+  }
+  /** Which x positions get a date label: every step-th one, plus the last one unless it would collide. */
+  function showLabel(i, n, step) {
+    if (i === n - 1) return (n - 1) % step === 0 || (n - 1) % step >= step / 2;
+    return i % step === 0;
+  }
+  function short(day) { return day.slice(5).replace('-', '/'); }
+  function svgEl(w, h) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img">'; }
+  function tipFor(chart) {
+    var t = chart.querySelector('.tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; chart.appendChild(t); }
+    return t;
+  }
+  function placeTip(chart, tip, x, y) {
+    var cw = chart.clientWidth;
+    tip.style.display = 'block';
+    var tw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(0, x + 14), cw - tw) + 'px';
+    tip.style.top = Math.max(0, y - 10) + 'px';
+  }
+
+  /* ---------- chart: daily lines (one shared y-axis, same unit) ---------- */
+  function lineChart(el, rows, series, onPick) {
+    var W = Math.max(320, el.clientWidth), H = 240, L = 44, R = 70, T = 12, B = 26;
+    var max = niceMax(Math.max.apply(null, rows.map(function (r) { return Math.max.apply(null, series.map(function (s) { return r[s.key]; })); })) || 1);
+    var n = rows.length, x = function (i) { return L + (n <= 1 ? 0 : (i * (W - L - R)) / (n - 1)); }, y = function (v) { return T + (1 - v / max) * (H - T - B); };
+    var s = svgEl(W, H) + '<g class="grid">';
+    for (var g = 0; g <= 4; g++) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y((max * g) / 4) + '" y2="' + y((max * g) / 4) + '"/>';
+    s += '</g><g class="axis">';
+    for (g = 0; g <= 4; g++) s += '<text x="' + (L - 8) + '" y="' + (y((max * g) / 4) + 4) + '" text-anchor="end">' + fmt((max * g) / 4) + '</text>';
+    var step = Math.max(1, Math.ceil(n / 8));
+    rows.forEach(function (r, i) { if (showLabel(i, n, step)) s += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(r.label) + '</text>'; });
+    s += '</g>';
+    // End-of-line labels, pushed apart so equal values don't overlap.
+    var ends = series.map(function (se) { return { se: se, y: y(rows[n - 1][se.key]) + 4 }; }).sort(function (a, b) { return a.y - b.y; });
+    for (var k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15) ends[k].y = ends[k - 1].y + 15;
+    series.forEach(function (se) {
+      var d = rows.map(function (r, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(r[se.key]).toFixed(1); }).join(' ');
+      s += '<path d="' + d + '" fill="none" stroke="var(' + se.color + ')" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    });
+    ends.forEach(function (e) {
+      s += '<text class="label" x="' + (W - R + 8) + '" y="' + e.y + '">' + esc(e.se.short) + ' ' + fmt(rows[n - 1][e.se.key]) + '</text>';
+    });
+    s += '<line id="xh" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>';
+    series.forEach(function (se, k) { s += '<circle class="dot' + k + '" r="4.5" fill="var(' + se.color + ')" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>'; });
+    s += '<rect x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '" fill="transparent" class="hit"/></svg>';
+    el.innerHTML = s;
+    var svg = el.querySelector('svg'), tip = tipFor(el), xh = svg.querySelector('#xh');
+    function at(evt) {
+      var rect = svg.getBoundingClientRect();
+      var px = ((evt.clientX - rect.left) / rect.width) * W;
+      var i = Math.round(((px - L) / (W - L - R)) * (n - 1));
+      i = Math.max(0, Math.min(n - 1, i));
+      xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible');
+      series.forEach(function (se, k) {
+        var c = svg.querySelector('.dot' + k);
+        c.setAttribute('cx', x(i)); c.setAttribute('cy', y(rows[i][se.key])); c.setAttribute('visibility', 'visible');
+      });
+      tip.innerHTML = '<b>' + esc(rows[i].title) + '</b>' + series.map(function (se) { return '<div><i style="background:var(' + se.color + ')"></i>' + esc(se.name) + '：' + fmt(rows[i][se.key]) + '</div>'; }).join('') + (onPick && rows[i].pickable ? '<div class="hint" style="margin-top:4px">点击查看这一天</div>' : '');
+      placeTip(el, tip, (x(i) / W) * rect.width, (evt.clientY - rect.top));
+    }
+    svg.addEventListener('pointermove', at);
+    el.classList.toggle('clickable', !!onPick);
+    if (onPick) {
+      svg.addEventListener('click', function (evt) {
+        var rect = svg.getBoundingClientRect();
+        var i = Math.round(((((evt.clientX - rect.left) / rect.width) * W - L) / (W - L - R)) * (n - 1));
+        i = Math.max(0, Math.min(n - 1, i));
+        if (rows[i].pickable) onPick(rows[i]);
+      });
+    }
+    svg.addEventListener('pointerleave', function () {
+      tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden');
+      svg.querySelectorAll('circle').forEach(function (c) { c.setAttribute('visibility', 'hidden'); });
+    });
+  }
+
+  /* ---------- chart: stacked daily bars (2px surface gap between segments) ---------- */
+  function stackedBars(el, rows, series) {
+    var W = Math.max(320, el.clientWidth), H = 220, L = 44, R = 12, T = 12, B = 26;
+    var max = niceMax(Math.max.apply(null, rows.map(function (r) { return series.reduce(function (a, s) { return a + r[s.key]; }, 0); })) || 1);
+    var n = rows.length, band = (W - L - R) / n, bw = Math.max(2, Math.min(28, band - 2));
+    var y = function (v) { return T + (1 - v / max) * (H - T - B); };
+    var s = svgEl(W, H) + '<g class="grid">';
+    for (var g = 0; g <= 4; g++) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y((max * g) / 4) + '" y2="' + y((max * g) / 4) + '"/>';
+    s += '</g><g class="axis">';
+    for (g = 0; g <= 4; g++) s += '<text x="' + (L - 8) + '" y="' + (y((max * g) / 4) + 4) + '" text-anchor="end">' + fmt((max * g) / 4) + '</text>';
+    var step = Math.max(1, Math.ceil(n / 8));
+    rows.forEach(function (r, i) { if (showLabel(i, n, step)) s += '<text x="' + (L + band * (i + 0.5)) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(r.label) + '</text>'; });
+    s += '</g>';
+    rows.forEach(function (r, i) {
+      var cx = L + band * i + (band - bw) / 2, base = 0;
+      series.forEach(function (se, k) {
+        var v = r[se.key];
+        if (!v) return;
+        var y0 = y(base), y1 = y(base + v);
+        var top = k === series.length - 1 || !series.slice(k + 1).some(function (z) { return r[z.key]; });
+        var h = Math.max(1, y0 - y1 - (base ? 2 : 0));
+        s += '<rect x="' + cx + '" y="' + y1 + '" width="' + bw + '" height="' + h + '" fill="var(' + se.color + ')" rx="' + (top ? Math.min(4, bw / 2) : 0) + '"/>';
+        base += v;
+      });
+      s += '<rect class="hit" data-i="' + i + '" x="' + (L + band * i) + '" y="' + T + '" width="' + band + '" height="' + (H - T - B) + '" fill="transparent"/>';
+    });
+    s += '</svg>';
+    el.innerHTML = s;
+    var svg = el.querySelector('svg'), tip = tipFor(el);
+    svg.addEventListener('pointermove', function (evt) {
+      var t = evt.target.closest('.hit');
+      if (!t) return;
+      var r = rows[+t.getAttribute('data-i')], rect = svg.getBoundingClientRect();
+      tip.innerHTML = '<b>' + esc(r.title) + '</b>' + series.map(function (se) { return '<div><i style="background:var(' + se.color + ')"></i>' + esc(se.name) + '：' + fmt(r[se.key]) + '</div>'; }).join('');
+      placeTip(el, tip, evt.clientX - rect.left, evt.clientY - rect.top);
+    });
+    svg.addEventListener('pointerleave', function () { tip.style.display = 'none'; });
+  }
+
+  /* ---------- chart: grouped horizontal bars per tool, value labels at bar ends ---------- */
+  function toolBars(el, rows, series) {
+    if (!rows.length) { el.innerHTML = '<p class="empty">这段时间还没有工具被打开。</p>'; return; }
+    var W = Math.max(320, el.clientWidth), L = 104, R = 56, bh = 9, gap = 2, rowH = series.length * (bh + gap) + 14;
+    var H = rows.length * rowH + 4;
+    var max = niceMax(Math.max.apply(null, rows.map(function (r) { return Math.max.apply(null, series.map(function (s) { return r[s.key] || 0; })); })) || 1);
+    var x = function (v) { return ((W - L - R) * v) / max; };
+    var s = svgEl(W, H);
+    rows.forEach(function (r, i) {
+      var y0 = i * rowH + 4;
+      s += '<text class="cat" x="' + (L - 10) + '" y="' + (y0 + (series.length * (bh + gap)) / 2 + 4) + '" text-anchor="end">' + esc(TOOL_NAMES[r.tool] || r.tool) + '</text>';
+      series.forEach(function (se, k) {
+        var v = r[se.key] || 0, yy = y0 + k * (bh + gap);
+        if (v > 0) s += '<rect x="' + L + '" y="' + yy + '" width="' + Math.max(2, x(v)) + '" height="' + bh + '" rx="3" fill="var(' + se.color + ')"/>';
+        s += '<text class="label" x="' + (L + Math.max(2, x(v)) + 6) + '" y="' + (yy + bh - 1) + '">' + (v > 0 || se.key !== 'completes' ? fmt(v) : '') + '</text>';
+      });
+      s += '<rect class="hit" data-i="' + i + '" x="0" y="' + (y0 - 2) + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>';
+    });
+    s += '</svg>';
+    el.innerHTML = s;
+    var svg = el.querySelector('svg'), tip = tipFor(el);
+    svg.addEventListener('pointermove', function (evt) {
+      var t = evt.target.closest('.hit');
+      if (!t) return;
+      var r = rows[+t.getAttribute('data-i')], rect = svg.getBoundingClientRect();
+      tip.innerHTML = '<b>' + esc(TOOL_NAMES[r.tool] || r.tool) + '</b>' + series.map(function (se) { return '<div><i style="background:var(' + se.color + ')"></i>' + esc(se.name) + '：' + fmt(r[se.key]) + '</div>'; }).join('');
+      placeTip(el, tip, evt.clientX - rect.left, evt.clientY - rect.top);
+    });
+    svg.addEventListener('pointerleave', function () { tip.style.display = 'none'; });
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    var d = data;
+    var single = d.range.single;
+    var rows = single
+      ? d.hourly.map(function (h) { return Object.assign({}, h, { label: h.hour + '时', title: d.range.since + '  ' + pad(h.hour) + ':00–' + pad(h.hour + 1) + ':00' }); })
+      : d.daily.map(function (r) { return Object.assign({}, r, { label: short(r.day), title: r.day, pickable: r.day >= d.range.pickMin }); });
+    $('meta').textContent = (single ? '统计日期：' + d.range.since + '（按小时显示）' : '统计范围：' + d.range.since + ' 至 ' + d.range.until + '（' + d.range.days + ' 天）') +
+      ' · 更新于 ' + new Date().toLocaleTimeString('zh-CN');
+    var pick = $('pickDay');
+    pick.min = d.range.pickMin;
+    pick.max = d.range.today;
+
+    // 1
+    kpis($('k1'), [
+      { label: '访问次数', value: fmt(d.totals.views), sub: '打开页面的总次数' },
+      { label: '访客数（估算）', value: fmt(d.totals.visitors), sub: '不同浏览器的数量' },
+      { label: '使用次数（会话）', value: fmt(d.totals.sessions), sub: '每次打开网站算一次' }
+    ]);
+    var s1 = [{ key: 'views', name: '访问次数', short: '访问', color: '--s1' }, { key: 'visitors', name: '访客数', short: '访客', color: '--s2' }];
+    legend($('lg1'), s1);
+    lineChart($('c1'), rows, s1, single ? null : function (r) { setRange(r.day); load(); });
+    $('c1hint').textContent = single ? '' : '提示：点击图上的某一天，可以查看当天按小时的数据（限近 30 天）。';
+    $('t1sum').textContent = single ? '查看每小时数据表' : '查看每日数据表';
+    table($('t1'), [single ? '时段' : '日期', '访问次数', '访客数', '其中新访客', '其中回访访客'],
+      (single ? rows : rows.slice().reverse()).map(function (r) { return [esc(single ? pad(r.hour) + ':00' : r.day), fmt(r.views), fmt(r.visitors), fmt(r.newcomers), fmt(r.returning)]; }), [1, 2, 3, 4]);
+
+    // 2
+    var s2 = [{ key: 'opens', name: '打开', color: '--s1' }, { key: 'starts', name: '使用', color: '--s2' }, { key: 'completes', name: '完成', color: '--s3' }];
+    legend($('lg2'), s2);
+    toolBars($('c2'), d.tools, s2);
+    table($('t2'), ['工具', '打开', '使用', '完成', '使用率', '完成率', '访客', '平均有效时长'],
+      d.tools.map(function (r) {
+        var hasComplete = ['timer', 'quiet-challenge', 'quiet-garden'].indexOf(r.tool) >= 0;
+        return [esc(TOOL_NAMES[r.tool] || r.tool), fmt(r.opens), fmt(r.starts), hasComplete ? fmt(r.completes) : '—',
+          pct(r.starts, r.opens), hasComplete ? pct(r.completes, r.starts) : '—', fmt(r.users), r.timedSessions ? dur(r.seconds / r.timedSessions) : '—'];
+      }), [1, 2, 3, 4, 5, 6, 7]);
+
+    // 3
+    var micTotal = d.mic.ok + d.mic.failed;
+    var errTotal = d.jsErrors.reduce(function (a, r) { return a + r.n; }, 0);
+    var okRate = micTotal ? d.mic.ok / micTotal : null;
+    kpis($('k3'), [
+      { label: '麦克风授权成功率', value: micTotal ? pct(d.mic.ok, micTotal) : '—', sub: micTotal ? '成功 ' + fmt(d.mic.ok) + ' · 失败 ' + fmt(d.mic.failed) + (okRate < 0.8 ? ' · <span class="status-bad">⚠ 偏低</span>' : ' · <span class="status-ok">✓ 正常</span>') : '还没有人开启麦克风' },
+      { label: '功能错误', value: fmt(errTotal), sub: errTotal ? '<span class="status-bad">⚠ 需要排查</span>' : '<span class="status-ok">✓ 没有错误</span>' },
+      { label: '平均每次有效使用', value: d.active.sessions ? dur(d.active.seconds / d.active.sessions) : '—', sub: '工具页面可见时长' },
+      { label: '有效使用总时长', value: dur(d.active.seconds), sub: '全部访客合计' }
+    ]);
+    table($('t3a'), ['原因', '次数', '占比'], d.micErrors.map(function (r) {
+      return [esc(MIC_REASONS[r.code] || r.code || '未知'), fmt(r.n), pct(r.n, d.mic.failed)];
+    }), [1, 2]);
+    table($('t3b'), ['错误信息', '工具', '次数', '影响访客', '最近'], d.jsErrors.map(function (r) {
+      return ['<code>' + esc(r.msg) + '</code><div class="hint">' + esc(r.src) + '</div>', esc(TOOL_NAMES[r.tool] || r.tool || '—'), fmt(r.n), fmt(r.users), r.last];
+    }), [2, 3]);
+
+    // 4
+    kpis($('k4'), [
+      { label: '新访客', value: fmt(d.visitors.newcomers), sub: '这段时间第一次来' },
+      { label: '回访访客', value: fmt(d.visitors.revisits), sub: '在 2 天或以上用过网站' },
+      { label: '7 日回访率', value: d.retention.cohort ? pct(d.retention.back, d.retention.cohort) : '—', sub: d.retention.cohort ? '首次访问后 7 天内又回来（样本 ' + fmt(d.retention.cohort) + ' 人）' : '数据不足：需要首次访问满 7 天的访客' }
+    ]);
+    var s4 = [{ key: 'newcomers', name: '新访客', color: '--s1' }, { key: 'returning', name: '回访访客', color: '--s2' }];
+    legend($('lg4'), s4);
+    stackedBars($('c4'), rows, s4);
+
+    // 5
+    var m = {};
+    d.money.forEach(function (r) { m[r.event] = r; });
+    var steps = [['paywall_view', '查看付费介绍'], ['checkout_start', '点击下单'], ['payment_success', '支付成功']];
+    if (!d.money.length) {
+      $('c5').innerHTML = '<p class="empty">付费功能还没有上线。上线后，这里会自动显示「查看付费介绍 → 点击下单 → 支付成功」的转化漏斗。</p>';
+    } else {
+      var top = (m.paywall_view && m.paywall_view.users) || 1;
+      $('c5').innerHTML = '<table><thead><tr><th>步骤</th><th class="num">人数</th><th class="num">次数</th><th>转化</th></tr></thead><tbody>' +
+        steps.map(function (st, i) {
+          var r = m[st[0]] || { n: 0, users: 0 };
+          var prev = i ? (m[steps[i - 1][0]] || { users: 0 }).users : null;
+          var w = Math.round(((r.users || 0) / top) * 100);
+          return '<tr><td>' + st[1] + '</td><td class="num">' + fmt(r.users) + '</td><td class="num">' + fmt(r.n) + '</td><td>' +
+            '<div style="display:flex;align-items:center;gap:8px"><div style="height:9px;border-radius:3px;background:var(--s1);width:' + Math.max(w, r.users ? 2 : 0) + '%;max-width:60%"></div>' +
+            (prev != null ? '<span>' + pct(r.users, prev) + '（较上一步）</span>' : '') + '</div></td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    // extra
+    var LANG = { zh: '中文', en: 'English' };
+    $('extra').innerHTML = '<div id="x1"></div><div id="x2"></div>';
+    table($('x1'), ['界面语言', '访客'], d.langs.map(function (r) { return [esc(LANG[r.lang] || r.lang), fmt(r.visitors)]; }), [1]);
+    var vers = d.versions.map(function (r) { return ['版本 ' + esc(r.version || '未知'), fmt(r.visitors)]; });
+    var ctry = d.countries.map(function (r) { return ['地区 ' + esc(r.country), fmt(r.visitors)]; });
+    table($('x2'), ['地区 / 版本', '访客'], ctry.concat(vers), [1]);
+  }
+
+  /* ---------- data ---------- */
+  function load() {
+    $('meta').textContent = '加载中…';
+    if (demo) { data = demoData(range); render(); return; }
+    fetch('/api/stats?range=' + encodeURIComponent(range), { credentials: 'same-origin' })
+      .then(function (r) {
+        if (r.status === 401) { location.href = '/admin/login'; throw new Error('login'); }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (j) { data = j; render(); })
+      .catch(function (e) { if (e.message !== 'login') $('meta').textContent = '加载失败：' + e.message; });
+  }
+
+  /** Sample numbers for previewing the layout (?demo=1). */
+  function demoData(r) {
+    var n = /^\d+$/.test(r) ? +r : 1;
+    var rows = [], today = new Date();
+    for (var i = n - 1; i >= 0; i--) {
+      var dt = new Date(today); dt.setDate(today.getDate() - i);
+      var wk = dt.getDay() === 0 || dt.getDay() === 6;
+      var trend = 1 + (n - i) / n;
+      var visitors = Math.round((wk ? 6 : 22) * trend + Math.random() * 6);
+      var returning = Math.round(visitors * (0.25 + Math.random() * 0.2));
+      rows.push({ day: dt.toISOString().slice(0, 10), views: Math.round(visitors * (2.4 + Math.random())), visitors: visitors, returning: returning, newcomers: visitors - returning });
+    }
+    var sum = function (k) { return rows.reduce(function (a, r) { return a + r[k]; }, 0); };
+    var t = function (tool, o, s, c, sec) { return { tool: tool, opens: o, starts: s, completes: c, users: Math.round(o * 0.6), seconds: sec * s, timedSessions: s }; };
+    return {
+      range: (function () {
+        var t = rows[n - 1].day, pm = new Date(today); pm.setDate(today.getDate() - 29);
+        var day = r === 'today' ? t : r === 'yesterday' ? new Date(today - 864e5).toISOString().slice(0, 10) : /^\d{4}-/.test(r) ? r : null;
+        return day ? { since: day, until: day, today: t, days: 1, single: true, pickMin: pm.toISOString().slice(0, 10) }
+          : { since: rows[0].day, until: t, today: t, days: n, single: false, pickMin: pm.toISOString().slice(0, 10) };
+      })(),
+      hourly: Array.from({ length: 24 }, function (_, h) {
+        var school = h >= 8 && h <= 15 ? 1 : h === 7 || h === 16 ? 0.3 : 0.03;
+        var v = Math.round(school * (10 + Math.random() * 8));
+        var ret = Math.round(v * 0.4);
+        return { hour: h, views: Math.round(v * 2.5), visitors: v, returning: ret, newcomers: v - ret };
+      }),
+      totals: { views: sum('views'), visitors: Math.round(sum('visitors') * 0.55), sessions: Math.round(sum('views') * 0.6) },
+      daily: rows,
+      tools: [t('noise-balls', 412, 318, 0, 540), t('timer', 365, 301, 220, 420), t('quiet-garden', 240, 171, 96, 610), t('name-picker', 198, 160, 0, 180),
+        t('quiet-challenge', 150, 102, 51, 380), t('group-maker', 96, 80, 0, 90), t('dice', 64, 50, 0, 60), t('voice-levels', 41, 22, 0, 900)],
+      mic: { ok: 486, failed: 37 },
+      micErrors: [{ code: 'denied', n: 21 }, { code: 'nomic', n: 9 }, { code: 'busy', n: 5 }, { code: 'insecure', n: 2 }],
+      jsErrors: [{ msg: "Cannot read properties of null (reading 'getContext')", src: 'noise-balls.js:88', tool: 'noise-balls', n: 3, users: 2, last: rows[n - 2].day }],
+      active: { seconds: 486000, sessions: 1210 },
+      visitors: { total: Math.round(sum('visitors') * 0.55), newcomers: Math.round(sum('visitors') * 0.3), revisits: Math.round(sum('visitors') * 0.25) },
+      retention: { cohort: 180, back: 74 },
+      money: [],
+      langs: [{ lang: 'en', visitors: 210 }, { lang: 'zh', visitors: 96 }],
+      countries: [{ country: 'US', visitors: 188 }, { country: 'CA', visitors: 41 }, { country: 'CN', visitors: 30 }],
+      versions: [{ version: '0.3', visitors: 280 }, { version: '0.2', visitors: 26 }]
+    };
+  }
+
+  /* ---------- feedback ---------- */
+  var fbStatus = 'new';
+  var KIND = { bug: '🐞 问题', idea: '💡 建议', other: '💬 其他' };
+  var STATUS = { new: '未读', read: '已读', done: '已处理' };
+  var demoFb = [
+    { id: 3, ts: Date.now() - 3600e3, kind: 'bug', message: '安静花园在我们教室的投影仪上，开麦后一直显示「太吵了」，调到 40 才正常。', email: '', page: 'quiet-garden', info: { ua: 'Mozilla/5.0 (Windows NT 10.0) Chrome/129 Safari/537.36', screen: '1920x1080', version: '0.3', lang: 'zh' }, status: 'new' },
+    { id: 2, ts: Date.now() - 86400e3, kind: 'idea', message: 'Could the timer show a big "5 minutes left" warning? My 3rd graders love the water style!', email: 'teacher@example.com', page: 'timer', info: { ua: 'Mozilla/5.0 (X11; CrOS x86_64) Chrome/128', screen: '1366x768', version: '0.3', lang: 'en' }, status: 'new' },
+    { id: 1, ts: Date.now() - 3 * 86400e3, kind: 'other', message: '谢谢！学生很喜欢小怪兽款式。', email: '', page: null, info: null, status: 'read' }
+  ];
+  function browserName(ua) {
+    ua = ua || '';
+    var b = /Edg\//.test(ua) ? 'Edge' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '其他浏览器';
+    var o = /CrOS/.test(ua) ? 'Chromebook' : /iPad|iPhone/.test(ua) ? 'iPad/iPhone' : /Android/.test(ua) ? 'Android' : /Mac OS/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : '';
+    return b + (o ? ' · ' + o : '');
+  }
+  function renderFeedback(fb) {
+    var c = fb.counts;
+    $('fbCount').textContent = c.new;
+    $('fbCount').hidden = !c.new;
+    $('fbTabs').querySelectorAll('button').forEach(function (b) {
+      var st = b.getAttribute('data-s');
+      b.textContent = (st === 'all' ? '全部' : STATUS[st]) + (st === 'all' ? '' : '（' + (c[st] || 0) + '）');
+      b.classList.toggle('on', st === fbStatus);
+    });
+    var list = $('fbList');
+    if (!fb.items.length) { list.innerHTML = '<p class="empty">' + (fbStatus === 'new' ? '没有未读反馈。' : '暂无反馈。') + '</p>'; return; }
+    list.innerHTML = fb.items.map(function (it) {
+      var info = it.info ? [browserName(it.info.ua), it.info.screen, it.info.version && '版本 ' + it.info.version, it.info.lang === 'zh' ? '中文界面' : it.info.lang === 'en' ? '英文界面' : ''].filter(Boolean).join(' · ') : '未附带页面信息';
+      var actions = [];
+      if (it.status !== 'read') actions.push('<button class="btn" data-act="read">' + (it.status === 'new' ? '标为已读' : '移回已读') + '</button>');
+      if (it.status !== 'done') actions.push('<button class="btn" data-act="done">标为已处理</button>');
+      if (it.status !== 'new') actions.push('<button class="btn" data-act="new">标为未读</button>');
+      if (it.email) actions.push('<a class="btn" href="mailto:' + encodeURIComponent(it.email) + '?subject=' + encodeURIComponent('Re: ClassKit 反馈 / feedback') + '">回复邮件</a>');
+      actions.push('<button class="btn danger" data-act="delete">删除</button>');
+      return '<div class="fb-item' + (it.status === 'new' ? ' is-new' : '') + '" data-id="' + it.id + '">' +
+        '<div class="fb-head"><span class="fb-kind">' + (KIND[it.kind] || it.kind) + '</span><span>' + new Date(it.ts).toLocaleString('zh-CN') + '</span>' +
+        (it.page ? '<span>来自：' + esc(TOOL_NAMES[it.page] || it.page) + '</span>' : '') + (it.email ? '<span>邮箱：' + esc(it.email) + '</span>' : '') + '<span>' + STATUS[it.status] + '</span></div>' +
+        '<div class="fb-msg">' + esc(it.message) + '</div>' +
+        '<div class="hint" style="margin:0 0 8px">' + esc(info) + '</div>' +
+        '<div class="fb-actions">' + actions.join('') + '</div></div>';
+    }).join('');
+  }
+  function loadFeedback() {
+    if (demo) {
+      var counts = { new: 0, read: 0, done: 0 };
+      demoFb.forEach(function (f) { counts[f.status]++; });
+      renderFeedback({ counts: counts, items: demoFb.filter(function (f) { return fbStatus === 'all' || f.status === fbStatus; }) });
+      return;
+    }
+    fetch('/api/feedback?status=' + fbStatus, { credentials: 'same-origin' })
+      .then(function (r) { if (r.status === 401) { location.href = '/admin/login'; throw new Error('login'); } return r.json(); })
+      .then(renderFeedback)
+      .catch(function (e) { if (e.message !== 'login') $('fbList').innerHTML = '<p class="empty">反馈加载失败：' + esc(e.message) + '</p>'; });
+  }
+  function updateFeedback(id, act) {
+    if (act === 'delete' && !confirm('确定永久删除这条反馈吗？删除后无法恢复。')) return;
+    if (demo) {
+      demoFb = act === 'delete' ? demoFb.filter(function (f) { return f.id !== id; }) : demoFb.map(function (f) { return f.id === id ? Object.assign({}, f, { status: act }) : f; });
+      return loadFeedback();
+    }
+    fetch(act === 'delete' ? '/api/feedback/delete' : '/api/feedback/status', {
+      method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(act === 'delete' ? { id: id } : { id: id, status: act })
+    }).then(loadFeedback);
+  }
+  $('fbTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-s]');
+    if (!b) return;
+    fbStatus = b.getAttribute('data-s');
+    loadFeedback();
+  });
+  $('fbList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    updateFeedback(+b.closest('.fb-item').getAttribute('data-id'), b.getAttribute('data-act'));
+  });
+
+  $('demoBadge').hidden = !demo;
+  $('range').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-r]');
+    if (!b) return;
+    setRange(b.getAttribute('data-r'));
+    load();
+  });
+  $('pickDay').addEventListener('change', function () {
+    if (!this.value) return;
+    setRange(this.value);
+    load();
+  });
+  $('refresh').addEventListener('click', function () { load(); loadFeedback(); });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (data) render(); }, 150); });
+  load();
+  loadFeedback();
+})();
+</script>
+</body>
+</html>

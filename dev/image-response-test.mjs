@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readImageResponse } from '../server/image-response.mjs';
+const preview = { type: 'image_generation.partial_image', b64_json: 'preview' };
+const final = { type: 'image_generation.completed', b64_json: 'final' };
+const sse = (...events) => new Response(events.map(e => 'data: ' + JSON.stringify(e) + '\r\n\r\n').join(''), { headers: { 'content-type': 'text/event-stream' } });
+assert.deepEqual(await readImageResponse(new Response(JSON.stringify({ data: [{ b64_json: 'json' }] }))), { data: [{ b64_json: 'json' }] });
+assert.deepEqual(await readImageResponse(sse(preview, final)), final);
+await assert.rejects(readImageResponse(sse(preview)), /without final/);
+await assert.rejects(readImageResponse(sse(final, { type:'error', message:'failed' })), /error/);
+const encoded = new TextEncoder().encode('data: ' + JSON.stringify(final) + '\n\n');
+const chunks = new ReadableStream({ start(c) { for (const byte of encoded) c.enqueue(Uint8Array.of(byte)); c.close(); } });
+assert.deepEqual(await readImageResponse(new Response(chunks, { headers:{ 'content-type':'text/event-stream' } })), final);
+assert.deepEqual(await readImageResponse(new Response('data: ' + JSON.stringify(final), { headers:{ 'content-type':'text/event-stream' } })), final);
+await assert.rejects(readImageResponse(new Response('data: broken\n\n', { headers:{ 'content-type':'text/event-stream' } })), SyntaxError);
+console.log('image-response-test: 7 checks passed');

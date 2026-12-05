@@ -1,0 +1,26 @@
+# Secrets and local data: never commit these
+server/config.json
+dev/dev-config.json
+dev/data/
+secrets/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Tool folders, installers, and generated files
+.claude/
+.deploy/
+classkit-web.zip
+outputs/
+.wdgrok/
+.wdgpt-image/
+node_modules/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiet Garden</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body data-page="quiet-garden" data-root=".." data-title="tool.quiet-garden.name">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="tool">
+    <section class="stage qg-stage" id="stage">
+      <canvas class="fill" id="canvas"></canvas>
+
+      <div class="qg-card">
+        <div class="qg-count"><span class="qg-ico" id="countIco">🌷</span><b id="count">0</b><span id="countLabel"></span></div>
+        <div class="qg-time" id="time" role="timer">5:00</div>
+        <div class="qg-bar"><div id="bar"></div></div>
+        <div class="qg-vol" id="vol"></div>
+        <div class="qg-btns">
+          <button type="button" class="btn btn-primary" id="startBtn"></button>
+          <button type="button" class="btn" id="resetBtn" data-i18n="timer.reset"></button>
+        </div>
+      </div>
+      <div class="qg-status" id="status" aria-live="polite"></div>
+
+      <div class="meter-v" id="meter" data-i18n-attr="title:quiet.allowedHint">
+        <div class="fill" id="meterFill"></div>
+        <div class="mark draggable" id="meterMark"></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h3 data-i18n="common.display"></h3>
+      <div class="field-label" data-i18n="qg.theme"></div>
+      <div class="style-grid" id="themeSeg">
+        <button type="button" data-v="garden"><span class="sg-ico">🌷</span><span data-i18n="qg.theme.garden"></span></button>
+        <button type="button" data-v="forest"><span class="sg-ico">🌳</span><span data-i18n="qg.theme.forest"></span></button>
+        <button type="button" data-v="ocean"><span class="sg-ico">🐠</span><span data-i18n="qg.theme.ocean"></span></button>
+      </div>
+
+      <h3 data-i18n="qc.goal"></h3>
+      <div class="presets" id="presets"></div>
+      <div class="time-inputs" style="margin-top:8px">
+        <input class="input" type="number" id="mins" min="1" max="60" data-i18n-attr="aria-label:timer.minutes">
+        <span data-i18n="timer.minShort"></span>
+        <button type="button" class="btn btn-sm" id="setBtn" data-i18n="timer.set"></button>
+      </div>
+      <div class="field-label" data-i18n="qg.density"></div>
+      <div class="seg seg-block" id="densitySeg">
+        <button type="button" data-v="12" data-i18n="qg.density.few"></button>
+        <button type="button" data-v="24" data-i18n="qg.density.some"></button>
+        <button type="button" data-v="40" data-i18n="qg.density.many"></button>
+      </div>
+      <div class="hint" id="densityHint"></div>
+
+      <h3 data-i18n="noise.alert"></h3>
+      <label class="field-label" for="thr"><span data-i18n="quiet.allowed"></span><span class="val" id="thrVal"></span></label>
+      <input type="range" id="thr" min="5" max="95" step="1">
+      <div class="hint" data-i18n="quiet.allowedHint"></div>
+      <div class="row-btns"><button type="button" class="btn btn-sm" id="remeasure" data-i18n="quiet.remeasure"></button></div>
+      <div class="field-label" data-i18n="qc.onNoise"></div>
+      <div class="seg seg-block" id="penaltySeg">
+        <button type="button" data-v="pause" data-i18n="qg.pen.pause"></button>
+        <button type="button" data-v="wilt" data-i18n="qg.pen.wilt"></button>
+      </div>
+      <div class="field-label" data-i18n="noise.alertSound"></div>
+      <div class="seg seg-block" id="soundSeg">
+        <button type="button" data-v="off" data-i18n="noise.sound.off"></button>
+        <button type="button" data-v="beep" data-i18n="noise.sound.beep"></button>
+        <button type="button" data-v="shh" data-i18n="noise.sound.shh"></button>
+      </div>
+
+      <h3 data-i18n="common.mic"></h3>
+      <label class="field-label" for="sens"><span data-i18n="mic.sensitivity"></span><span class="val" id="sensVal"></span></label>
+      <input type="range" id="sens" min="1" max="10" step="0.5">
+      <div class="hint" data-i18n="quiet.sensHint"></div>
+
+      <div class="keys">
+        <div><span class="kbd">Space</span> <span data-i18n="keys.startPause"></span></div>
+        <div><span class="kbd">R</span> <span data-i18n="keys.reset"></span></div>
+        <div><span class="kbd">F</span> <span data-i18n="keys.fullscreen"></span></div>
+        <div><span class="kbd">H</span> <span data-i18n="keys.panel"></span></div>
+        <div><span class="kbd">M</span> <span data-i18n="keys.mute"></span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/feedback.js"></script>
+  <script src="../assets/js/mic.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/semester.js"></script>
+  <script src="../assets/js/tools/quiet-garden.js"></script>
+</body>
+</html>
